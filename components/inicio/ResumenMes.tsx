@@ -7,7 +7,7 @@ import { Numero } from '@/components/ui/Numero';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { diasHabiles, diasHabilesTranscurridos } from '@/lib/fechas';
 import { etiquetaEjercicio, mesCorto, nombreMes, periodoAnioAnterior } from '@/lib/ejercicio';
-import { formatoEntero, formatoMillones, formatoVariacion } from '@/lib/formato';
+import { formatoEntero, formatoMillones, formatoPorcentaje, formatoVariacion } from '@/lib/formato';
 import { paleta } from '@/lib/paleta';
 
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -65,7 +65,7 @@ export function ResumenMes({ resumen: r, hoy, tamanoBase }: Props) {
                 {formatoMillones(r.totalVendido)} de {formatoMillones(r.totalObjetivo)}
               </span>
               <span className="text-sm leading-[1.45] text-sobremarino">
-                Ritmo esperado al día {transcurridos} de {habiles} hábiles: <strong>{Math.round(r.ritmo)} %</strong>.{' '}
+                Ritmo esperado al día {transcurridos} de {habiles} hábiles: <strong>{formatoPorcentaje(r.ritmo, 0)}</strong>.{' '}
                 {puntos === 0 ? (
                   <>Vas <strong>en ritmo</strong>.</>
                 ) : (

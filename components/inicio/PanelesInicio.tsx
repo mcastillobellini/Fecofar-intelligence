@@ -26,7 +26,9 @@ export function zonasPorArchivo(rows: CommercialRow[]): Map<string, string[]> {
 
 export function UltimasCargas({ imports, rows, hoy, alNuevaCarga }: { imports: ImportSummary[]; rows: CommercialRow[]; hoy: string; alNuevaCarga: () => void }) {
   const zonas = zonasPorArchivo(rows);
-  const ultimas = [...imports].sort((a, b) => b.importedAt.localeCompare(a.importedAt)).slice(0, 4);
+  const ultimas = [...imports]
+    .sort((a, b) => b.importedAt.localeCompare(a.importedAt) || b.operationDate.localeCompare(a.operationDate))
+    .slice(0, 4);
   const ayer = (() => {
     const [y, m, d] = hoy.split('-').map(Number);
     return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);

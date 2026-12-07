@@ -104,7 +104,7 @@ describe('alertas priorizadas', () => {
     inactiveMonths: meses,
     consecutiveInactiveMonths: meses,
     currentMonthInactive: true,
-    lastActivePeriod: null,
+    lastActivePeriod: '2026-05',
     monthlyStatus: {},
     statusLevel,
     autoNotice: null,
@@ -121,5 +121,10 @@ describe('alertas priorizadas', () => {
     );
     expect(alertas.map((a) => a.nivel)).toEqual(['critico', 'caida', 'alto', 'atencion']);
     expect(alertas[0].detalle).toContain('7 meses sin compra');
+  });
+
+  it('un cliente sin ninguna compra no dice "N meses sin compra"', () => {
+    const [alerta] = alertasPriorizadas([{ ...inactivo('ALTA 1', 'critical', 18), lastActivePeriod: null }], []);
+    expect(alerta.detalle).toBe('Sin compras registradas · zona 15');
   });
 });

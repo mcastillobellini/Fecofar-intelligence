@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { CumplimientoZona, EstadoZona } from '@/lib/inicio';
 import { Chip } from '@/components/ui/Chip';
 import { Numero } from '@/components/ui/Numero';
-import { formatoMillones } from '@/lib/formato';
+import { formatoMillones, formatoPorcentaje } from '@/lib/formato';
 import type { Tono } from '@/lib/paleta';
 
 const estados: Record<EstadoZona, { texto: string; tono: Tono }> = {
@@ -21,7 +21,7 @@ export function CumplimientoZonas({ zonas, ritmo }: { zonas: CumplimientoZona[];
         <h2 id="titulo-zonas" className="m-0 font-serif text-[22px] font-semibold">
           Cumplimiento por zona
         </h2>
-        <span className="text-[13px] text-tenue">La marca vertical es el ritmo esperado hoy ({Math.round(ritmo)} %)</span>
+        <span className="text-[13px] text-tenue">La marca vertical es el ritmo esperado hoy ({formatoPorcentaje(ritmo, 0)})</span>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {zonas.map((z, i) => {
@@ -43,7 +43,7 @@ export function CumplimientoZonas({ zonas, ritmo }: { zonas: CumplimientoZona[];
                 <>
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="font-serif text-[30px] font-semibold">
-                      <Numero valor={z.porcentaje} formato={(n) => `${Math.round(n)} %`} retraso={retraso * 1000} />
+                      <Numero valor={z.porcentaje} formato={(n) => formatoPorcentaje(n, 0)} retraso={retraso * 1000} />
                     </span>
                     <span className="text-[13px] text-tenue">
                       {formatoMillones(z.vendido)} de {formatoMillones(z.objetivo)}
@@ -61,7 +61,7 @@ export function CumplimientoZonas({ zonas, ritmo }: { zonas: CumplimientoZona[];
                     />
                   </div>
                   <span className="text-[13px] text-marino-medio">
-                    Proyección al cierre: <strong>{z.proyeccion === null ? '—' : `${Math.round(z.proyeccion)} %`}</strong>
+                    Proyección al cierre: <strong>{z.proyeccion === null ? '—' : formatoPorcentaje(z.proyeccion, 0)}</strong>
                   </span>
                 </>
               ) : (

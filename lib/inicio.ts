@@ -205,7 +205,10 @@ export function alertasPriorizadas(inactivos: ClientInactivityRow[], caidas: Ale
         id: `${nivel}-${r.id}`,
         nivel,
         titulo: r.razonSocial || r.nroCliente,
-        detalle: `${pluralMeses(r.consecutiveInactiveMonths)} · zona ${r.zona || '—'}${r.lastActivePeriod ? ` · última compra ${r.lastActivePeriod}` : ''}`,
+        // Sin ninguna compra registrada (p. ej. un prospecto) no se inventan "N meses sin compra".
+        detalle: r.lastActivePeriod
+          ? `${pluralMeses(r.consecutiveInactiveMonths)} · zona ${r.zona || '—'} · última compra ${r.lastActivePeriod}`
+          : `Sin compras registradas · zona ${r.zona || '—'}`,
         zona: r.zona,
         clienteId: r.id,
       }));

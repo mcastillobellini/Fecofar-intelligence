@@ -4,13 +4,16 @@ import { etiquetaEjercicio, etiquetaPeriodo, mesDelEjercicio, periodosEjercicio 
 
 describe('formatos es-AR', () => {
   it('millones con un decimal, miles y pesos sin centavos', () => {
-    expect(formatoMillones(11_900_000)).toBe('$ 11,9 M');
-    expect(formatoMillones(845_400)).toBe('$ 845 mil');
-    expect(formatoMillones(NaN)).toBe('$ 0');
-    expect(formatoPesos(1_234_567.89)).toBe('$ 1.234.568');
-    expect(formatoPorcentaje(98.44)).toBe('98,4 %');
-    expect(formatoVariacion(12.34)).toBe('+12,3 %');
-    expect(formatoVariacion(-4)).toBe('−4,0 %');
+    // Espacios de no separación: el símbolo nunca queda solo en otro renglón.
+    const n = (t: string) => t.replace(/\u00a0/g, ' ');
+    expect(n(formatoMillones(11_900_000))).toBe('$ 11,9 M');
+    expect(n(formatoMillones(845_400))).toBe('$ 845 mil');
+    expect(n(formatoMillones(NaN))).toBe('$ 0');
+    expect(n(formatoPesos(1_234_567.89))).toBe('$ 1.234.568');
+    expect(n(formatoPorcentaje(98.44))).toBe('98,4 %');
+    expect(n(formatoVariacion(12.34))).toBe('+12,3 %');
+    expect(n(formatoVariacion(-4))).toBe('−4,0 %');
+    expect(formatoPorcentaje(98.44)).toBe('98,4\u00a0%');
   });
 });
 

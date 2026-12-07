@@ -23,6 +23,8 @@ function tope(maximo: number): number {
 
 const largo = (puntos: [number, number][]) =>
   puntos.slice(1).reduce((acc, [x, y], i) => acc + Math.hypot(x - puntos[i][0], y - puntos[i][1]), 0);
+/** Rótulo del eje: montos enteros ("$ 50 M"). */
+const rotuloEje = (v: number) => (v >= 1_000_000 ? `$\u00a0${Math.round(v / 1_000_000)}\u00a0M` : formatoMillones(v));
 const camino = (puntos: [number, number][]) => puntos.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
 
 export function GraficoEjercicio({ serie, hoy }: { serie: PuntoEjercicio[]; hoy: string }) {
@@ -73,7 +75,7 @@ export function GraficoEjercicio({ serie, hoy }: { serie: PuntoEjercicio[]; hoy:
           <g className="text-[11px]" fill={paleta.tenue}>
             {[maximo, maximo / 2, 0].map((v, i) => (
               <text key={i} x="0" y={y(v) + 4}>
-                {formatoMillones(v)}
+                {rotuloEje(v)}
               </text>
             ))}
           </g>
