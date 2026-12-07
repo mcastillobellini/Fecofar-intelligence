@@ -71,3 +71,28 @@ export function storeImports(imports: ImportSummary[]) {
 export function storeClientBase(rows: ClientBaseRow[]) {
   safeSetItem(CLIENTS_KEY, JSON.stringify(rows));
 }
+
+// --- Listas de precios del modo demo ----------------------------------------
+// Con Supabase las listas se guardan en lista_precios_productos. Sin
+// credenciales (modo demo) se guardan acá, para que Líneas y los revaluados
+// funcionen también en el entorno de desarrollo.
+const LISTAS_PRECIOS_KEY = 'drogueria_listas_precios';
+
+export type ListaPrecioLocal = { codigo: string; precioDrogSinIva: number; categoria: 'estuchados' | 'hospitalarios'; grupoTerapeutico?: string };
+export type ListasPreciosLocales = Record<string, ListaPrecioLocal[]>;
+
+export function getStoredListasPrecios(): ListasPreciosLocales {
+  if (typeof window === 'undefined') return {};
+  const raw = window.localStorage.getItem(LISTAS_PRECIOS_KEY);
+  return raw ? JSON.parse(raw) : {};
+}
+
+export function storeListasPrecios(listas: ListasPreciosLocales) {
+  safeSetItem(LISTAS_PRECIOS_KEY, JSON.stringify(listas));
+}
+
+/** Borra la caché local de datos (filas, cargas, base, objetivos y listas). */
+export function clearStoredData() {
+  if (typeof window === 'undefined') return;
+  [ROWS_KEY, IMPORTS_KEY, CLIENTS_KEY, OBJETIVOS_KEY, LISTAS_PRECIOS_KEY].forEach((key) => window.localStorage.removeItem(key));
+}

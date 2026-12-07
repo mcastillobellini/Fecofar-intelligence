@@ -1,6 +1,7 @@
 import * as XLSX from 'xlsx';
 import { getSupabaseBrowserClient } from '@/lib/supabase/client';
 import { safeNumber } from '@/lib/utils';
+import { getStoredListasPrecios, storeListasPrecios } from '@/lib/storage';
 
 export type PrecioProducto = {
   codigo: string;
@@ -66,7 +67,11 @@ export function parseListaPrecios(workbook: XLSX.WorkBook, categoria: 'estuchado
 /** Guarda (o actualiza) la lista de precios de un mes en Supabase. */
 export async function persistListaPrecios(periodo: string, precios: PrecioProducto[]) {
   const supabase = getSupabaseBrowserClient();
-  if (!supabase || !precios.length) return;
+  if (!precios.length) return;
+  if (!supabase) {
+    guardarListaLocal(periodo, precios);
+    return;
+  }
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return;
 
@@ -102,7 +107,11 @@ export async function persistListaPrecios(periodo: string, precios: PrecioProduc
 export async function fetchPreciosVigentes(): Promise<Map<string, number>> {
   const supabase = getSupabaseBrowserClient();
   const mapa = new Map<string, number>();
-  if (!supabase) return mapa;
+  if (!supabase) {
+    const ultima = ultimaListaLocal();
+    ultima.forEach((p) => mapa.set(p.codigo, p.precioDrogSinIva));
+    return mapa;
+  }
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return mapa;
 
@@ -139,7 +148,12 @@ export async function fetchPreciosVigentes(): Promise<Map<string, number>> {
 export async function fetchGruposTerapeuticos(): Promise<Map<string, string>> {
   const supabase = getSupabaseBrowserClient();
   const mapa = new Map<string, string>();
-  if (!supabase) return mapa;
+  if (!supabase) {
+    ultimaListaLocal('estuchados').forEach((p) => {
+      if (p.grupoTerapeutico) mapa.set(p.codigo, p.grupoTerapeutico);
+    });
+    return mapa;
+  }
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return mapa;
 
@@ -169,4 +183,25 @@ export async function fetchGruposTerapeuticos(): Promise<Map<string, string>> {
   });
 
   return mapa;
+}
+// --- Modo demo: listas en localStorage ----------------------------------------
+
+/** Igual que el upsert por (user_id, periodo, codigo): un código repetido pisa al anterior del mismo mes. */
+function guardarListaLocal(periodo: string, precios: PrecioProducto[]) {
+  const listas = getStoredListasPrecios();
+  const porCodigo = new Map((listas[periodo] ?? []).map((p) => [p.codigo, p]));
+  precios.forEach((p) => porCodigo.set(p.codigo, p));
+  listas[periodo] = Array.from(porCodigo.values());
+  storeListasPrecios(listas);
+}
+
+/** Lista del mes más reciente subido (opcionalmente, solo de una categoría), como hacen las consultas a Supabase. */
+function ultimaListaLocal(categoria?: 'estuchados' | 'hospitalarios'): PrecioProducto[] {
+  const listas = getStoredListasPrecios();
+  const periodos = Object.keys(listas)
+    .filter((periodo) => !categoria || listas[periodo].some((p) => p.categoria === categoria))
+    .sort();
+  const ultimo = periodos[periodos.length - 1];
+  if (!ultimo) return [];
+  return listas[ultimo].filter((p) => !categoria || p.categoria === categoria);
 }
