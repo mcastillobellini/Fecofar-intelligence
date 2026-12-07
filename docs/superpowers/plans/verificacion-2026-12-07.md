@@ -14,7 +14,6 @@ Comparé pantalla por pantalla. Además corrí la analítica de main (`lib/` de 
 | Archivos del día (7/12) | KPI | Cargas, franja del día | 18 |
 | Neto del día (7/12) | KPI | Cargas, franja del día | $ 2.266.570 |
 | Total neto / renglones | KPI | Reportes › Detalle | $ 323.915.487 · 2.647 renglones |
-| Clientes con ventas | KPI | Reportes › Detalle ("N clientes") | 86 |
 | Clientes en la base | KPI | Clientes | 96 |
 | Bajas manuales | KPI | Clientes › Baja manual | 6 |
 | Promedio mensual | KPI | Reportes › Zona, tarjeta del acumulado | $ 17.995.304,83 ($ 18,0 M) |
@@ -27,7 +26,7 @@ Comparé pantalla por pantalla. Además corrí la analítica de main (`lib/` de 
 | Zona 15, acumulado del ejercicio | Comparativo | Reportes › Zona | $ 20.736.317 vs $ 39.311.720 (−47,3 %) |
 | Zona 15, comparación real | Comparativo | Reportes › Zona | $ 20.736.317 vs $ 18.955.313 (+9,4 %) |
 
-`summarizeRows` devuelve exactamente el mismo objeto en las dos versiones.
+`summarizeRows` devuelve exactamente el mismo objeto en las dos versiones. La rama solo usa de ahí el promedio mensual: los clientes con ventas se cuentan con la clave de la regla 3.
 
 ## Números que cambian, y por qué
 
@@ -61,6 +60,7 @@ main cruzaba ventas y base solo por número. Una compra de "ALTA 2" en la Zona 1
 
 | Número | main | Rama | Cuenta |
 |---|---|---|---|
+| Clientes con ventas (main: KPI; rama: Reportes › Detalle) | 86 | 92 | 86 − 2 números "ALTA" + 8 prospectos con compras (ALTA 1 en 6 zonas, ALTA 2 en 2) |
 | Inactivos en el mes actual | 57 | 51 | 57 − 6 bajas − 6 inactivos de base + 6 prospectos |
 | Críticos (6+ meses) | 18 | 10 | 18 − 6 − 6 + 4 prospectos ALTA 2 |
 | Caídas semestrales de 30 % o más | 11 | 8 | 11 − 3 SARMIENTO |

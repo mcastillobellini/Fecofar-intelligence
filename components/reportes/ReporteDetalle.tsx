@@ -7,7 +7,7 @@ import { EstadoVacio } from '@/components/ui/EstadoVacio';
 import { TablaGrilla, type Columna } from '@/components/ui/TablaGrilla';
 import { etiquetaPeriodo } from '@/lib/ejercicio';
 import { formatoEntero, formatoPesos } from '@/lib/formato';
-import { totalNeto, type FiltrosDetalle } from './modelo';
+import { clientesDistintos, totalNeto, type FiltrosDetalle } from './modelo';
 
 export const POR_PAGINA_DETALLE = 50;
 
@@ -88,7 +88,7 @@ export function ReporteDetalle({ filas, hayVentas, filtros, alCambiar, opciones,
   const desde = (actual - 1) * POR_PAGINA_DETALLE;
   const visibles = filas.slice(desde, desde + POR_PAGINA_DETALLE);
   // "Clientes con ventas" de la página anterior: números de cliente distintos en lo filtrado.
-  const clientes = new Set(filas.map((r) => r.nroCliente)).size;
+  const clientes = clientesDistintos(filas);
   const hayFiltro = !!(filtros.q || filtros.periodo || filtros.zona || filtros.fechaCarga);
 
   return (

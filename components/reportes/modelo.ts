@@ -1,4 +1,5 @@
 import type { ClientInactivityRow, CommercialRow } from '@/lib/types';
+import { claveCliente } from '@/lib/clientes';
 import { dayKey, safeString } from '@/lib/utils';
 
 /** Lógica pura de Reportes: pestañas, filtros del detalle, niveles de inactividad y filas para CSV. */
@@ -48,6 +49,9 @@ export function filtrarDetalle(rows: CommercialRow[], f: FiltrosDetalle): Commer
     })
     .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.operationDate.localeCompare(a.operationDate));
 }
+
+/** Clientes distintos con la clave de cruce de siempre: los prospectos "ALTA n" de cada zona son clientes distintos (hallazgo 7). */
+export const clientesDistintos = (rows: CommercialRow[]) => new Set(rows.map(claveCliente)).size;
 
 export const totalNeto = (rows: CommercialRow[]) => rows.reduce((acc, row) => acc + row.importeNetoSinIva, 0);
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  clientesDistintos,
   contarNiveles,
   filasCsvDetalle,
   filasCsvInactivos,
@@ -138,5 +139,19 @@ describe('rango de meses', () => {
     expect(rangoMeses(['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'])).toBe('jul–dic');
     expect(rangoMeses(['Jul'])).toBe('jul');
     expect(rangoMeses([])).toBe('');
+  });
+});
+
+describe('clientesDistintos', () => {
+  it('cuenta los prospectos "ALTA n" por zona y los clientes reales solo por número', () => {
+    const filas = [
+      fila({ nroCliente: 'ALTA 1', zona: '15' }),
+      fila({ nroCliente: 'ALTA 1', zona: '16' }),
+      fila({ nroCliente: 'ALTA 1', zona: '05' }),
+      fila({ nroCliente: 'ALTA 1', zona: 'Z5' }),
+      fila({ nroCliente: '15001', zona: '15' }),
+      fila({ nroCliente: '15001', zona: '015' }),
+    ];
+    expect(clientesDistintos(filas)).toBe(4);
   });
 });
