@@ -1,0 +1,15 @@
+# dependencias
+node_modules/
+# build de Next.js
+.next/
+out/
+build/
+# variables de entorno (NUNCA subir credenciales)
+.env
+.env*.local
+# varios
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.vercel
