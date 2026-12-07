@@ -87,6 +87,8 @@ export function ReporteDetalle({ filas, hayVentas, filtros, alCambiar, opciones,
   const actual = Math.min(pagina, paginas);
   const desde = (actual - 1) * POR_PAGINA_DETALLE;
   const visibles = filas.slice(desde, desde + POR_PAGINA_DETALLE);
+  // "Clientes con ventas" de la página anterior: números de cliente distintos en lo filtrado.
+  const clientes = new Set(filas.map((r) => r.nroCliente)).size;
   const hayFiltro = !!(filtros.q || filtros.periodo || filtros.zona || filtros.fechaCarga);
 
   return (
@@ -133,7 +135,7 @@ export function ReporteDetalle({ filas, hayVentas, filtros, alCambiar, opciones,
       <div className="a-subir overflow-hidden rounded-3xl border border-linea bg-white shadow-calida" style={{ animationDelay: '.08s' }}>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-linea bg-fondo px-[18px] py-3 text-[13px]" aria-live="polite">
           <span className="font-bold">
-            {formatoEntero(filas.length)} {filas.length === 1 ? 'renglón' : 'renglones'}
+            {formatoEntero(filas.length)} {filas.length === 1 ? 'renglón' : 'renglones'} · {formatoEntero(clientes)} {clientes === 1 ? 'cliente' : 'clientes'}
             {hayFiltro && <span className="font-normal text-tenue"> con estos filtros</span>}
           </span>
           <span>

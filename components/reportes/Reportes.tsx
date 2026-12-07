@@ -7,7 +7,7 @@ import { useAbrirCarga } from '@/components/cargas/ControladorCargas';
 import { Encabezado } from '@/components/shell/Encabezado';
 import { Boton } from '@/components/ui/Boton';
 import { Pestanas } from '@/components/ui/Pestanas';
-import { summarizeInactiveByMonth } from '@/lib/analytics';
+import { summarizeInactiveByMonth, summarizeRows } from '@/lib/analytics';
 import { GRUPOS_SEGUIMIENTO, TODOS_LOS_GRUPOS, codigosDeGrupo, comparativoLinea, comparativoZona } from '@/lib/comparativos';
 import { ZONAS, etiquetaEjercicio, etiquetaPeriodo, nombreMes, ordenarZonas, periodoAnioAnterior, periodosEjercicio } from '@/lib/ejercicio';
 import { descargarCsv } from '@/lib/exportar';
@@ -78,6 +78,10 @@ export function Reportes() {
   const zonas = useMemo(() => unicos([...ZONAS, ...rows.map((r) => r.zona)]).sort(ordenarZonas), [rows]);
 
   const comparativo = useMemo(() => comparativoZona(rows, zona, periodos, precios, periodoHoy), [rows, zona, periodos, precios, periodoHoy]);
+  const promedioMensual = useMemo(
+    () => (tab === 'zona' ? summarizeRows(zona ? rows.filter((r) => r.zona === zona) : rows).promedioMensualGeneral : 0),
+    [tab, rows, zona],
+  );
   const hayGrupos = useMemo(() => codigosDeGrupo(grupos, TODOS_LOS_GRUPOS).size > 0, [grupos]);
   const lineas = useMemo(
     (): LineaReporte[] =>
@@ -176,6 +180,7 @@ export function Reportes() {
             alElegirZona={setZona}
             ejercicio={ejercicio}
             ejercicioAnterior={ejercicioAnterior}
+            promedioMensual={promedioMensual}
             alCargarLista={() => abrirCarga('precios')}
           />
         )}

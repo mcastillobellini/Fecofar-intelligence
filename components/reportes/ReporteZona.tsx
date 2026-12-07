@@ -16,6 +16,8 @@ type Props = {
   alElegirZona: (z: string) => void;
   ejercicio: string;
   ejercicioAnterior: string;
+  /** Promedio mensual de todo lo cargado (KPI "Promedio mensual" de la página anterior). */
+  promedioMensual: number;
   alCargarLista: () => void;
 };
 
@@ -25,6 +27,7 @@ type Tarjeta = {
   anterior: number | null;
   variacion: number | null;
   nota: string;
+  extra?: string;
   destacada?: boolean;
 };
 
@@ -51,6 +54,7 @@ function TarjetaComparativo({ t, retraso, ejercicioAnterior, alCargarLista }: { 
           </span>
           <ChipVariacion valor={t.variacion} className="self-start" />
           <span className="text-[13px] leading-snug text-tenue">{t.nota}</span>
+          {t.extra && <span className="border-t border-neutro pt-2 text-[13px] font-bold text-marino-medio">{t.extra}</span>}
         </>
       )}
     </article>
@@ -139,7 +143,7 @@ function BarrasMensuales({ comparativo, titulo, ejercicio, ejercicioAnterior }: 
   );
 }
 
-export function ReporteZona({ comparativo: c, zona, zonas, alElegirZona, ejercicio, ejercicioAnterior, alCargarLista }: Props) {
+export function ReporteZona({ comparativo: c, zona, zonas, alElegirZona, ejercicio, ejercicioAnterior, promedioMensual, alCargarLista }: Props) {
   const hayVentas = c.serie.some((p) => p.actual > 0 || p.anterior > 0);
   const n = c.mesesTranscurridos.length;
   const tarjetas: Tarjeta[] = [
@@ -149,6 +153,7 @@ export function ReporteZona({ comparativo: c, zona, zonas, alElegirZona, ejercic
       anterior: c.totalAnterior,
       variacion: c.variacion,
       nota: `${meses(n)} contra el ejercicio anterior completo: sirve como avance, no para comparar.`,
+      extra: `Promedio mensual de todo lo cargado: ${formatoMillones(promedioMensual)}`,
     },
     {
       titulo: `Comparación real · ${rangoMeses(c.mesesTranscurridos)}`,
