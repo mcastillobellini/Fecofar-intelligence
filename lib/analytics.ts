@@ -1,5 +1,6 @@
 import { CommercialRow, AlertRow, ClientBaseRow, ClientInactivityRow } from '@/lib/types';
 import { dayKey, monthKey } from '@/lib/utils';
+import { claveCliente } from '@/lib/clientes';
 
 export function aggregateSeries(rows: CommercialRow[], dimension: 'cliente' | 'referencia' | 'fac', granularity: 'monthly' | 'daily' = 'monthly') {
   const map = new Map<string, { period: string; value: number }>();
@@ -101,37 +102,47 @@ export function buildInactiveClients(rows: CommercialRow[], clientBase: ClientBa
   const periods = Array.from(new Set(rows.map((row) => monthKey(row.fecha)))).sort();
   const activityMap = new Map<string, Set<string>>();
 
+  // Clave de cruce (lib/clientes.ts): los clientes reales por número, los
+  // prospectos "ALTA n" por zona + número.
   rows.forEach((row) => {
     const period = monthKey(row.fecha);
     if (!activityMap.has(period)) activityMap.set(period, new Set());
-    activityMap.get(period)!.add(row.nroCliente);
+    activityMap.get(period)!.add(claveCliente(row));
   });
 
   return clientBase.map((client): ClientInactivityRow => {
-    const effectiveActive = client.activo && client.manualState !== 'inactivo';
+    // Bajas manuales e inactivos de la base quedan fuera del control: el mapa
+    // mensual muestra lo que compraron, pero no cuentan como inactivos.
+    const exclusion: ClientInactivityRow['exclusion'] =
+      client.manualState === 'inactivo' ? 'baja_manual' : !client.activo ? 'inactivo_base' : null;
+    const effectiveActive = exclusion === null;
+    const clave = claveCliente(client);
     const monthlyStatus: Record<string, 'activo' | 'inactivo'> = {};
     let inactiveMonths = 0;
     let lastActivePeriod: string | null = null;
 
     periods.forEach((period) => {
-      const active = effectiveActive && (activityMap.get(period)?.has(client.nroCliente) ?? false);
+      const active = activityMap.get(period)?.has(clave) ?? false;
       monthlyStatus[period] = active ? 'activo' : 'inactivo';
       if (active) lastActivePeriod = period;
       else inactiveMonths += 1;
     });
 
     const currentPeriod = periods[periods.length - 1];
-    const currentMonthInactive = currentPeriod ? monthlyStatus[currentPeriod] === 'inactivo' : false;
+    const currentMonthInactive = effectiveActive && currentPeriod ? monthlyStatus[currentPeriod] === 'inactivo' : false;
     let consecutiveInactiveMonths = 0;
-    for (let i = periods.length - 1; i >= 0; i -= 1) {
-      if (monthlyStatus[periods[i]] === 'inactivo') consecutiveInactiveMonths += 1;
-      else break;
+    if (effectiveActive) {
+      for (let i = periods.length - 1; i >= 0; i -= 1) {
+        if (monthlyStatus[periods[i]] === 'inactivo') consecutiveInactiveMonths += 1;
+        else break;
+      }
     }
 
     const autoNotice = currentMonthInactive ? getAutoNotice(consecutiveInactiveMonths) : null;
     const statusLevel = currentMonthInactive ? getStatusLevel(consecutiveInactiveMonths) : 'ok';
 
     return {
+      id: client.id,
       nroCliente: client.nroCliente,
       razonSocial: client.razonSocial,
       zona: client.zona,
@@ -145,6 +156,7 @@ export function buildInactiveClients(rows: CommercialRow[], clientBase: ClientBa
       effectiveActive,
       manualState: client.manualState ?? 'sin_cambio',
       manualReason: client.manualReason ?? '',
+      exclusion,
     };
   }).sort((a, b) => b.consecutiveInactiveMonths - a.consecutiveInactiveMonths || b.inactiveMonths - a.inactiveMonths || a.razonSocial.localeCompare(b.razonSocial));
 }
@@ -156,8 +168,8 @@ export function summarizeInactiveByMonth(rows: CommercialRow[], clientBase: Clie
   const totalBase = activeClients.length;
 
   return periods.map((period) => {
-    const activeSet = new Set(rows.filter((row) => monthKey(row.fecha) === period).map((row) => row.nroCliente));
-    const activos = activeClients.filter((client) => activeSet.has(client.nroCliente)).length;
+    const activeSet = new Set(rows.filter((row) => monthKey(row.fecha) === period).map((row) => claveCliente(row)));
+    const activos = activeClients.filter((client) => activeSet.has(claveCliente(client))).length;
     const inactivos = totalBase - activos;
     return { period, activos, inactivos, totalBase };
   });

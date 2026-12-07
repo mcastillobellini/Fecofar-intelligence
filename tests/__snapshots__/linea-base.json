@@ -670,8 +670,8 @@
  "filasTotales": 2647,
  "hashDeClaves": "44c734e3",
  "base": {
-  "cantidad": 86,
-  "hashDeIds": "71659e46",
+  "cantidad": 96,
+  "hashDeIds": "bf05b8db",
   "clientes": [
    "039 | 39005 | activo | -",
    "15 | 15001 | activo | -",
@@ -688,6 +688,8 @@
    "15 | 15012 | activo | inactivo",
    "15 | 15013 | NO activo | -",
    "15 | 15014 | activo | -",
+   "15 | ALTA 1 | activo | -",
+   "15 | ALTA 2 | activo | -",
    "16 | 16001 | activo | -",
    "16 | 16002 | activo | -",
    "16 | 16003 | activo | -",
@@ -702,6 +704,8 @@
    "16 | 16012 | activo | inactivo",
    "16 | 16013 | NO activo | -",
    "16 | 16014 | activo | -",
+   "16 | ALTA 1 | activo | -",
+   "16 | ALTA 2 | activo | -",
    "17 | 17001 | activo | -",
    "17 | 17002 | activo | -",
    "17 | 17003 | activo | -",
@@ -716,6 +720,8 @@
    "17 | 17012 | activo | inactivo",
    "17 | 17013 | NO activo | -",
    "17 | 17014 | activo | -",
+   "17 | ALTA 1 | activo | -",
+   "17 | ALTA 2 | activo | -",
    "36 | 36001 | activo | -",
    "36 | 36002 | activo | -",
    "36 | 36003 | activo | -",
@@ -730,6 +736,8 @@
    "36 | 36012 | activo | inactivo",
    "36 | 36013 | NO activo | -",
    "36 | 36014 | activo | -",
+   "36 | ALTA 1 | activo | -",
+   "36 | ALTA 2 | activo | -",
    "39 | 39001 | activo | -",
    "39 | 39002 | activo | -",
    "39 | 39003 | activo | -",
@@ -743,6 +751,8 @@
    "39 | 39012 | activo | inactivo",
    "39 | 39013 | NO activo | -",
    "39 | 39014 | activo | -",
+   "39 | ALTA 1 | activo | -",
+   "39 | ALTA 2 | activo | -",
    "43 | 43001 | activo | -",
    "43 | 43002 | activo | -",
    "43 | 43003 | activo | -",
@@ -798,18 +808,10 @@
   "promedioDiarioCarga": 14723431.23
  },
  "inactividad": [
-  "15 | 15012 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "16 | 16012 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "17 | 17012 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "36 | 36012 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "39 | 39012 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "43 | 43012 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "15 | 15013 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "16 | 16013 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "17 | 17013 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "36 | 36013 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "39 | 39013 | consecutivos 18 | critical | mes actual inactivo | total 18",
-  "43 | 43013 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "16 | ALTA 2 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "17 | ALTA 2 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "39 | ALTA 2 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "43 | ALTA 2 | consecutivos 18 | critical | mes actual inactivo | total 18",
   "15 | 15011 | consecutivos 7 | critical | mes actual inactivo | total 7",
   "16 | 16011 | consecutivos 7 | critical | mes actual inactivo | total 7",
   "17 | 17011 | consecutivos 7 | critical | mes actual inactivo | total 7",
@@ -831,6 +833,8 @@
   "36 | 36010 | consecutivos 2 | warning | mes actual inactivo | total 2",
   "39 | 39010 | consecutivos 2 | warning | mes actual inactivo | total 2",
   "43 | 43010 | consecutivos 2 | warning | mes actual inactivo | total 2",
+  "17 | ALTA 1 | consecutivos 1 | ok | mes actual inactivo | total 15",
+  "39 | ALTA 1 | consecutivos 1 | ok | mes actual inactivo | total 15",
   "17 | 17003 | consecutivos 1 | ok | mes actual inactivo | total 1",
   "39 | 39003 | consecutivos 1 | ok | mes actual inactivo | total 1",
   "16 | 16001 | consecutivos 1 | ok | mes actual inactivo | total 1",
@@ -855,11 +859,27 @@
   "43 | 43008 | consecutivos 1 | ok | mes actual inactivo | total 1",
   "16 | 16002 | consecutivos 1 | ok | mes actual inactivo | total 1",
   "17 | 17002 | consecutivos 1 | ok | mes actual inactivo | total 1",
-  "43 | ALTA 2 | consecutivos 0 | ok | mes actual activo | total 16",
+  "15 | ALTA 2 | consecutivos 0 | ok | mes actual activo | total 16",
+  "36 | ALTA 2 | consecutivos 0 | ok | mes actual activo | total 16",
+  "36 | ALTA 1 | consecutivos 0 | ok | mes actual activo | total 14",
   "43 | ALTA 1 | consecutivos 0 | ok | mes actual activo | total 14",
+  "15 | ALTA 1 | consecutivos 0 | ok | mes actual activo | total 14",
+  "16 | ALTA 1 | consecutivos 0 | ok | mes actual activo | total 14",
   "16 | 16014 | consecutivos 0 | ok | mes actual activo | total 9",
   "36 | 36014 | consecutivos 0 | ok | mes actual activo | total 9",
   "39 | 39014 | consecutivos 0 | ok | mes actual activo | total 9",
+  "15 | 15013 | consecutivos 0 | ok | mes actual activo | total 9",
+  "16 | 16013 | consecutivos 0 | ok | mes actual activo | total 9",
+  "17 | 17013 | consecutivos 0 | ok | mes actual activo | total 9",
+  "36 | 36013 | consecutivos 0 | ok | mes actual activo | total 9",
+  "39 | 39013 | consecutivos 0 | ok | mes actual activo | total 9",
+  "43 | 43013 | consecutivos 0 | ok | mes actual activo | total 9",
+  "15 | 15012 | consecutivos 0 | ok | mes actual activo | total 6",
+  "16 | 16012 | consecutivos 0 | ok | mes actual activo | total 6",
+  "17 | 17012 | consecutivos 0 | ok | mes actual activo | total 6",
+  "36 | 36012 | consecutivos 0 | ok | mes actual activo | total 6",
+  "39 | 39012 | consecutivos 0 | ok | mes actual activo | total 6",
+  "43 | 43012 | consecutivos 0 | ok | mes actual activo | total 6",
   "15 | 15003 | consecutivos 0 | ok | mes actual activo | total 0",
   "16 | 16003 | consecutivos 0 | ok | mes actual activo | total 0",
   "36 | 36003 | consecutivos 0 | ok | mes actual activo | total 0",
@@ -889,110 +909,110 @@
   {
    "period": "2025-07",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2025-08",
    "activos": 72,
-   "inactivos": 2,
-   "totalBase": 74
+   "inactivos": 12,
+   "totalBase": 84
   },
   {
    "period": "2025-09",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2025-10",
    "activos": 72,
-   "inactivos": 2,
-   "totalBase": 74
+   "inactivos": 12,
+   "totalBase": 84
   },
   {
    "period": "2025-11",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2025-12",
    "activos": 72,
-   "inactivos": 2,
-   "totalBase": 74
+   "inactivos": 12,
+   "totalBase": 84
   },
   {
    "period": "2026-01",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2026-02",
    "activos": 72,
-   "inactivos": 2,
-   "totalBase": 74
+   "inactivos": 12,
+   "totalBase": 84
   },
   {
    "period": "2026-03",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2026-04",
    "activos": 72,
-   "inactivos": 2,
-   "totalBase": 74
+   "inactivos": 12,
+   "totalBase": 84
   },
   {
    "period": "2026-05",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2026-06",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2026-07",
    "activos": 60,
-   "inactivos": 14,
-   "totalBase": 74
+   "inactivos": 24,
+   "totalBase": 84
   },
   {
    "period": "2026-08",
    "activos": 66,
-   "inactivos": 8,
-   "totalBase": 74
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2026-09",
-   "activos": 61,
-   "inactivos": 13,
-   "totalBase": 74
+   "activos": 66,
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2026-10",
-   "activos": 61,
-   "inactivos": 13,
-   "totalBase": 74
+   "activos": 66,
+   "inactivos": 18,
+   "totalBase": 84
   },
   {
    "period": "2026-11",
-   "activos": 50,
-   "inactivos": 24,
-   "totalBase": 74
+   "activos": 56,
+   "inactivos": 28,
+   "totalBase": 84
   },
   {
    "period": "2026-12",
-   "activos": 29,
-   "inactivos": 45,
-   "totalBase": 74
+   "activos": 33,
+   "inactivos": 51,
+   "totalBase": 84
   }
  ],
  "alertasSemestrales": [

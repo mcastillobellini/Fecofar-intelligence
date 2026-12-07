@@ -2,6 +2,7 @@ import * as XLSX from 'xlsx';
 import { CommercialRow, ImportSummary, ClientBaseRow } from '@/lib/types';
 import { hashKey, safeNumber, safeString, shortHash, toPeriodLabel } from '@/lib/utils';
 import { fechaComoSheetJS018 } from '@/lib/sheetjs-fechas';
+import { claveCliente, esProspecto, normalizarZona } from '@/lib/clientes';
 
 const LEFT_BLOCK = { code: 0, fac: 1, referencia: 2, price: 4 };
 const RIGHT_BLOCK = { code: 8, fac: 9, referencia: 10, price: 12 };
@@ -259,8 +260,12 @@ export function parseClientBaseWorkbook(file: File, workbook: XLSX.WorkBook): Cl
         row[activoIdx >= 0 ? activoIdx : -1]
       ).toLowerCase();
 
+      const zona = zonaIdx >= 0 ? safeString(row[zonaIdx]) : zonaFromFileName;
+
       return {
-        id: hashKey([nroCliente, file.name]),
+        // Los prospectos "ALTA n" se repiten en cada zona: su id lleva la zona
+        // para que no choquen. Los clientes reales conservan el id de siempre.
+        id: esProspecto(nroCliente) ? hashKey([normalizarZona(zona), nroCliente, file.name]) : hashKey([nroCliente, file.name]),
 
         nroCliente,
         razonSocial: safeString(row[razonIdx]),
@@ -274,7 +279,7 @@ export function parseClientBaseWorkbook(file: File, workbook: XLSX.WorkBook): Cl
         telefono: safeString(row[telefonoIdx]),
         cuit: safeString(row[cuitIdx]),
 
-        zona: zonaIdx >= 0 ? safeString(row[zonaIdx]) : zonaFromFileName,
+        zona,
         vendedor: vendedorIdx >= 0 ? safeString(row[vendedorIdx]) : undefined,
 
         activo:
@@ -292,8 +297,10 @@ export function parseClientBaseWorkbook(file: File, workbook: XLSX.WorkBook): Cl
     })
     .filter((item): item is ClientBaseRow => item !== null);
 
+  // Se deduplica por cliente: los reales por número y los prospectos por
+  // zona + número (antes "ALTA 1" de una zona pisaba al de otra).
   return Array.from(
-    new Map(rows.map((row) => [row.nroCliente, row])).values()
+    new Map(rows.map((row) => [claveCliente(row), row])).values()
   );
 }
 

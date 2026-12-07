@@ -92,6 +92,8 @@ export type AlertRow = {
 
 
 export type ClientInactivityRow = {
+  /** id de la fila de la base de clientes. */
+  id: string;
   nroCliente: string;
   razonSocial: string;
   zona: string;
@@ -105,4 +107,10 @@ export type ClientInactivityRow = {
   effectiveActive: boolean;
   manualState: 'activo' | 'inactivo' | 'sin_cambio';
   manualReason: string;
+  /**
+   * Por qué el cliente no entra en el control de inactividad: dado de baja a
+   * mano o marcado inactivo en la base. Esos clientes nunca cuentan como
+   * inactivos ni generan avisos (decisión del 7/12/2026).
+   */
+  exclusion: 'baja_manual' | 'inactivo_base' | null;
 };

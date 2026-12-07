@@ -1,3 +1,5 @@
+import { partesFechaAR } from '@/lib/fechas';
+
 export const formatCurrency = (value: number) =>
   new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(value || 0);
 
@@ -6,19 +8,20 @@ export const formatNumber = (value: number) =>
 
 export const formatPercent = (value: number) => `${value.toFixed(1)}%`;
 
+/**
+ * "YYYY-MM" de una fecha. Una fecha solo-día ("2026-12-01", como devuelve
+ * la base) se toma como texto; un timestamp, en la hora de Argentina
+ * (ver lib/fechas.ts). Devuelve '' si el texto no es una fecha.
+ */
 export const monthKey = (dateText: string) => {
-  const date = new Date(dateText);
-  const year = date.getFullYear();
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  return `${year}-${month}`;
+  const partes = partesFechaAR(dateText);
+  return partes ? `${partes.y}-${String(partes.m).padStart(2, '0')}` : '';
 };
 
+/** "YYYY-MM-DD" de una fecha, con la misma regla que monthKey. */
 export const dayKey = (dateText: string) => {
-  const date = new Date(dateText);
-  const year = date.getFullYear();
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  const partes = partesFechaAR(dateText);
+  return partes ? `${partes.y}-${String(partes.m).padStart(2, '0')}-${String(partes.d).padStart(2, '0')}` : '';
 };
 
 export const toPeriodLabel = (dateText: string) => monthKey(dateText);
