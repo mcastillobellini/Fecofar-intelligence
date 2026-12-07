@@ -58,9 +58,10 @@ Cambios nuevos a la base: agregar un archivo numerado en `supabase/migrations/` 
 
 ## Estructura
 ```
-app/          rutas Next.js (dashboard, login)
-components/   módulos de UI (DashboardClient, importaciones, reportes)
-lib/          parsers de Excel, analítica, precios, cliente Supabase
+app/          rutas Next.js: login y la app (dashboard, clientes, reportes, cargas, objetivos)
+components/   pantallas por carpeta, datos compartidos (datos/) y piezas de UI (ui/, shell/)
+lib/          parsers de Excel, analítica, comparativos, precios, persistencia, cliente Supabase
+public/datos-ejemplo/  set de datos de ejemplo para el modo demo
 supabase/     esquema y migraciones SQL
 ```
 
