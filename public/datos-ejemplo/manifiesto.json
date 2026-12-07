@@ -1,0 +1,262 @@
+{
+  "partesDiarios": [
+    {
+      "archivo": "PARTE_DIARIO_Z15_2026-12-01.xlsx",
+      "zona": "15",
+      "fechaCarga": "2026-12-01"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z15_2026-12-02.xlsx",
+      "zona": "15",
+      "fechaCarga": "2026-12-02"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z15_2026-12-03.xlsx",
+      "zona": "15",
+      "fechaCarga": "2026-12-03"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z15_2026-12-04.xlsx",
+      "zona": "15",
+      "fechaCarga": "2026-12-04"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z15_2026-12-07.xlsx",
+      "zona": "15",
+      "fechaCarga": "2026-12-07"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z16_2026-12-01.xlsx",
+      "zona": "16",
+      "fechaCarga": "2026-12-01"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z16_2026-12-02.xlsx",
+      "zona": "16",
+      "fechaCarga": "2026-12-02"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z16_2026-12-03.xlsx",
+      "zona": "16",
+      "fechaCarga": "2026-12-03"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z16_2026-12-04.xlsx",
+      "zona": "16",
+      "fechaCarga": "2026-12-04"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z16_2026-12-07.xlsx",
+      "zona": "16",
+      "fechaCarga": "2026-12-07"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z17_2026-12-01.xlsx",
+      "zona": "17",
+      "fechaCarga": "2026-12-01"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z17_2026-12-02.xlsx",
+      "zona": "17",
+      "fechaCarga": "2026-12-02"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z17_2026-12-03.xlsx",
+      "zona": "17",
+      "fechaCarga": "2026-12-03"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z17_2026-12-04.xlsx",
+      "zona": "17",
+      "fechaCarga": "2026-12-04"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z17_2026-12-07.xlsx",
+      "zona": "17",
+      "fechaCarga": "2026-12-07"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z36_2026-12-01.xlsx",
+      "zona": "36",
+      "fechaCarga": "2026-12-01"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z36_2026-12-02.xlsx",
+      "zona": "36",
+      "fechaCarga": "2026-12-02"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z36_2026-12-03.xlsx",
+      "zona": "36",
+      "fechaCarga": "2026-12-03"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z36_2026-12-04.xlsx",
+      "zona": "36",
+      "fechaCarga": "2026-12-04"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z36_2026-12-07.xlsx",
+      "zona": "36",
+      "fechaCarga": "2026-12-07"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z39_2026-12-01.xlsx",
+      "zona": "39",
+      "fechaCarga": "2026-12-01"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z39_2026-12-02.xlsx",
+      "zona": "39",
+      "fechaCarga": "2026-12-02"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z39_2026-12-03.xlsx",
+      "zona": "39",
+      "fechaCarga": "2026-12-03"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z39_2026-12-04.xlsx",
+      "zona": "39",
+      "fechaCarga": "2026-12-04"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z39_2026-12-07.xlsx",
+      "zona": "39",
+      "fechaCarga": "2026-12-07"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z43_2026-12-01.xlsx",
+      "zona": "43",
+      "fechaCarga": "2026-12-01"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z43_2026-12-02.xlsx",
+      "zona": "43",
+      "fechaCarga": "2026-12-02"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z43_2026-12-03.xlsx",
+      "zona": "43",
+      "fechaCarga": "2026-12-03"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z43_2026-12-04.xlsx",
+      "zona": "43",
+      "fechaCarga": "2026-12-04"
+    },
+    {
+      "archivo": "PARTE_DIARIO_Z43_2026-12-07.xlsx",
+      "zona": "43",
+      "fechaCarga": "2026-12-07"
+    }
+  ],
+  "historicos": [
+    {
+      "archivo": "15_CONSUMO_2025-2026.xlsx",
+      "zona": "15",
+      "ejercicio": "2025-2026"
+    },
+    {
+      "archivo": "15_CONSUMO_2026-2027.xlsx",
+      "zona": "15",
+      "ejercicio": "2026-2027"
+    },
+    {
+      "archivo": "16_CONSUMO_2025-2026.xlsx",
+      "zona": "16",
+      "ejercicio": "2025-2026"
+    },
+    {
+      "archivo": "16_CONSUMO_2026-2027.xlsx",
+      "zona": "16",
+      "ejercicio": "2026-2027"
+    },
+    {
+      "archivo": "17_CONSUMO_2025-2026.xlsx",
+      "zona": "17",
+      "ejercicio": "2025-2026"
+    },
+    {
+      "archivo": "17_CONSUMO_2026-2027.xlsx",
+      "zona": "17",
+      "ejercicio": "2026-2027"
+    },
+    {
+      "archivo": "36_CONSUMO_2025-2026.xlsx",
+      "zona": "36",
+      "ejercicio": "2025-2026"
+    },
+    {
+      "archivo": "36_CONSUMO_2026-2027.xlsx",
+      "zona": "36",
+      "ejercicio": "2026-2027"
+    },
+    {
+      "archivo": "39_CONSUMO_2025-2026.xlsx",
+      "zona": "39",
+      "ejercicio": "2025-2026"
+    },
+    {
+      "archivo": "39_CONSUMO_2026-2027.xlsx",
+      "zona": "39",
+      "ejercicio": "2026-2027"
+    },
+    {
+      "archivo": "43_CONSUMO_2025-2026.xlsx",
+      "zona": "43",
+      "ejercicio": "2025-2026"
+    },
+    {
+      "archivo": "43_CONSUMO_2026-2027.xlsx",
+      "zona": "43",
+      "ejercicio": "2026-2027"
+    }
+  ],
+  "base": "BASE_CLIENTES.xlsx",
+  "precios": [
+    {
+      "archivo": "LISTA_ESTUCHADOS_2026-12.xlsx",
+      "categoria": "estuchados",
+      "periodo": "2026-12"
+    },
+    {
+      "archivo": "LISTA_HOSPITALARIOS_2026-12.xlsx",
+      "categoria": "hospitalarios",
+      "periodo": "2026-12"
+    }
+  ],
+  "objetivos": "objetivos.json",
+  "bajasManuales": [
+    {
+      "nroCliente": "15012",
+      "zona": "15",
+      "motivo": "Cerró el local"
+    },
+    {
+      "nroCliente": "16012",
+      "zona": "16",
+      "motivo": "Cerró el local"
+    },
+    {
+      "nroCliente": "17012",
+      "zona": "17",
+      "motivo": "Cerró el local"
+    },
+    {
+      "nroCliente": "36012",
+      "zona": "36",
+      "motivo": "Cerró el local"
+    },
+    {
+      "nroCliente": "39012",
+      "zona": "39",
+      "motivo": "Cerró el local"
+    },
+    {
+      "nroCliente": "43012",
+      "zona": "43",
+      "motivo": "Cerró el local"
+    }
+  ]
+}

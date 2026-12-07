@@ -1,0 +1,1011 @@
+{
+ "partesDiarios": [
+  {
+   "archivo": "PARTE_DIARIO_Z15_2026-12-01.xlsx",
+   "filas": 6,
+   "fileHash": "67e9f002",
+   "operationDate": "2026-12-01T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-01T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 2 | 2026-12-01T03:00:48.000Z | 2026-12 | 15"
+   ],
+   "neto": 524557
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z15_2026-12-02.xlsx",
+   "filas": 9,
+   "fileHash": "9d448968",
+   "operationDate": "2026-12-02T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-02T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 2 | 2026-12-02T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 3 | 2026-12-02T03:00:48.000Z | 2026-12 | 15"
+   ],
+   "neto": 733516
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z15_2026-12-03.xlsx",
+   "filas": 9,
+   "fileHash": "a84d0d79",
+   "operationDate": "2026-12-03T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-03T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 2 | 2026-12-03T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 3 | 2026-12-03T03:00:48.000Z | 2026-12 | 15"
+   ],
+   "neto": 726500
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z15_2026-12-04.xlsx",
+   "filas": 9,
+   "fileHash": "3a3343e6",
+   "operationDate": "2026-12-04T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-04T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 2 | 2026-12-04T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 3 | 2026-12-04T03:00:48.000Z | 2026-12 | 15"
+   ],
+   "neto": 544997
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z15_2026-12-07.xlsx",
+   "filas": 9,
+   "fileHash": "3b0d5a36",
+   "operationDate": "2026-12-07T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-07T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 2 | 2026-12-07T03:00:48.000Z | 2026-12 | 15",
+    "PEDIDO 3 | 2026-12-07T03:00:48.000Z | 2026-12 | 15"
+   ],
+   "neto": 706307
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z16_2026-12-01.xlsx",
+   "filas": 3,
+   "fileHash": "99abea5d",
+   "operationDate": "2026-12-01T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-01T03:00:48.000Z | 2026-12 | 16"
+   ],
+   "neto": 210000
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z16_2026-12-02.xlsx",
+   "filas": 6,
+   "fileHash": "fc813ee9",
+   "operationDate": "2026-12-02T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-02T03:00:48.000Z | 2026-12 | 16",
+    "PEDIDO 2 | 2026-12-02T03:00:48.000Z | 2026-12 | 16"
+   ],
+   "neto": 292900
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z16_2026-12-03.xlsx",
+   "filas": 6,
+   "fileHash": "5e3c2619",
+   "operationDate": "2026-12-03T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-03T03:00:48.000Z | 2026-12 | 16",
+    "PEDIDO 2 | 2026-12-03T03:00:48.000Z | 2026-12 | 16"
+   ],
+   "neto": 574700
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z16_2026-12-04.xlsx",
+   "filas": 6,
+   "fileHash": "d7842f5e",
+   "operationDate": "2026-12-04T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-04T03:00:48.000Z | 2026-12 | 16",
+    "PEDIDO 2 | 2026-12-04T03:00:48.000Z | 2026-12 | 16"
+   ],
+   "neto": 346874
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z16_2026-12-07.xlsx",
+   "filas": 6,
+   "fileHash": "407f78dd",
+   "operationDate": "2026-12-07T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-07T03:00:48.000Z | 2026-12 | 16",
+    "PEDIDO 2 | 2026-12-07T03:00:48.000Z | 2026-12 | 16"
+   ],
+   "neto": 142800
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z17_2026-12-01.xlsx",
+   "filas": 3,
+   "fileHash": "a81a3ca7",
+   "operationDate": "2026-12-01T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-01T03:00:48.000Z | 2026-12 | 17"
+   ],
+   "neto": 193200
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z17_2026-12-02.xlsx",
+   "filas": 3,
+   "fileHash": "ef4288c2",
+   "operationDate": "2026-12-02T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-02T03:00:48.000Z | 2026-12 | 17"
+   ],
+   "neto": 142000
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z17_2026-12-03.xlsx",
+   "filas": 6,
+   "fileHash": "3ea67b2b",
+   "operationDate": "2026-12-03T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-03T03:00:48.000Z | 2026-12 | 17",
+    "PEDIDO 2 | 2026-12-03T03:00:48.000Z | 2026-12 | 17"
+   ],
+   "neto": 404838
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z17_2026-12-04.xlsx",
+   "filas": 6,
+   "fileHash": "6a145581",
+   "operationDate": "2026-12-04T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-04T03:00:48.000Z | 2026-12 | 17",
+    "PEDIDO 2 | 2026-12-04T03:00:48.000Z | 2026-12 | 17"
+   ],
+   "neto": 463651
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z17_2026-12-07.xlsx",
+   "filas": 3,
+   "fileHash": "d14dbc98",
+   "operationDate": "2026-12-07T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-07T03:00:48.000Z | 2026-12 | 17"
+   ],
+   "neto": 208400
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z36_2026-12-01.xlsx",
+   "filas": 9,
+   "fileHash": "c664c2f1",
+   "operationDate": "2026-12-01T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-01T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 2 | 2026-12-01T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 3 | 2026-12-01T03:00:48.000Z | 2026-12 | 36"
+   ],
+   "neto": 516902
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z36_2026-12-02.xlsx",
+   "filas": 9,
+   "fileHash": "fefcd2d7",
+   "operationDate": "2026-12-02T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-02T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 2 | 2026-12-02T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 3 | 2026-12-02T03:00:48.000Z | 2026-12 | 36"
+   ],
+   "neto": 637942
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z36_2026-12-03.xlsx",
+   "filas": 9,
+   "fileHash": "ee74302c",
+   "operationDate": "2026-12-03T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-03T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 2 | 2026-12-03T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 3 | 2026-12-03T03:00:48.000Z | 2026-12 | 36"
+   ],
+   "neto": 685500
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z36_2026-12-04.xlsx",
+   "filas": 6,
+   "fileHash": "3087e496",
+   "operationDate": "2026-12-04T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-04T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 2 | 2026-12-04T03:00:48.000Z | 2026-12 | 36"
+   ],
+   "neto": 189720
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z36_2026-12-07.xlsx",
+   "filas": 9,
+   "fileHash": "332c5e52",
+   "operationDate": "2026-12-07T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-07T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 2 | 2026-12-07T03:00:48.000Z | 2026-12 | 36",
+    "PEDIDO 3 | 2026-12-07T03:00:48.000Z | 2026-12 | 36"
+   ],
+   "neto": 630198
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z39_2026-12-01.xlsx",
+   "filas": 3,
+   "fileHash": "fea944ab",
+   "operationDate": "2026-12-01T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-01T03:00:48.000Z | 2026-12 | 39"
+   ],
+   "neto": 84537
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z39_2026-12-02.xlsx",
+   "filas": 3,
+   "fileHash": "8964bb9d",
+   "operationDate": "2026-12-02T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-02T03:00:48.000Z | 2026-12 | 39"
+   ],
+   "neto": 134200
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z39_2026-12-03.xlsx",
+   "filas": 6,
+   "fileHash": "dadb5a3c",
+   "operationDate": "2026-12-03T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-03T03:00:48.000Z | 2026-12 | 39",
+    "PEDIDO 2 | 2026-12-03T03:00:48.000Z | 2026-12 | 39"
+   ],
+   "neto": 292091
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z39_2026-12-04.xlsx",
+   "filas": 3,
+   "fileHash": "1535a852",
+   "operationDate": "2026-12-04T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-04T03:00:48.000Z | 2026-12 | 39"
+   ],
+   "neto": 203500
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z39_2026-12-07.xlsx",
+   "filas": 3,
+   "fileHash": "7de500ce",
+   "operationDate": "2026-12-07T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-07T03:00:48.000Z | 2026-12 | 39"
+   ],
+   "neto": 344565
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z43_2026-12-01.xlsx",
+   "filas": 6,
+   "fileHash": "cb9adb15",
+   "operationDate": "2026-12-01T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-01T03:00:48.000Z | 2026-12 | 43",
+    "PEDIDO 2 | 2026-12-01T03:00:48.000Z | 2026-12 | 43"
+   ],
+   "neto": 426478
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z43_2026-12-02.xlsx",
+   "filas": 3,
+   "fileHash": "3b8424aa",
+   "operationDate": "2026-12-02T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-02T03:00:48.000Z | 2026-12 | 43"
+   ],
+   "neto": 109400
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z43_2026-12-03.xlsx",
+   "filas": 6,
+   "fileHash": "6d4d324f",
+   "operationDate": "2026-12-03T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-03T03:00:48.000Z | 2026-12 | 43",
+    "PEDIDO 2 | 2026-12-03T03:00:48.000Z | 2026-12 | 43"
+   ],
+   "neto": 305226
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z43_2026-12-04.xlsx",
+   "filas": 6,
+   "fileHash": "05507f6b",
+   "operationDate": "2026-12-04T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-04T03:00:48.000Z | 2026-12 | 43",
+    "PEDIDO 2 | 2026-12-04T03:00:48.000Z | 2026-12 | 43"
+   ],
+   "neto": 327683
+  },
+  {
+   "archivo": "PARTE_DIARIO_Z43_2026-12-07.xlsx",
+   "filas": 3,
+   "fileHash": "f9c53bcf",
+   "operationDate": "2026-12-07T15:00:00.000Z",
+   "hojas": [
+    "PEDIDO 1 | 2026-12-07T03:00:48.000Z | 2026-12 | 43"
+   ],
+   "neto": 234300
+  }
+ ],
+ "historicos": [
+  {
+   "archivo": "15_CONSUMO_2025-2026.xlsx",
+   "filas": 304,
+   "salteadas": 0,
+   "fileHash": "3689c760",
+   "periodos": [
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+   ],
+   "fechas": [
+    "2025-07-01T03:00:48.000Z",
+    "2025-08-01T03:00:48.000Z",
+    "2025-09-01T03:00:48.000Z",
+    "2025-10-01T03:00:48.000Z",
+    "2025-11-01T03:00:48.000Z",
+    "2025-12-01T03:00:48.000Z",
+    "2026-01-01T03:00:48.000Z",
+    "2026-02-01T03:00:48.000Z",
+    "2026-03-01T03:00:48.000Z",
+    "2026-04-01T03:00:48.000Z",
+    "2026-05-01T03:00:48.000Z",
+    "2026-06-01T03:00:48.000Z"
+   ],
+   "neto": 39311720
+  },
+  {
+   "archivo": "15_CONSUMO_2026-2027.xlsx",
+   "filas": 113,
+   "salteadas": 0,
+   "fileHash": "2bf9a85e",
+   "periodos": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "fechas": [
+    "2026-07-01T03:00:48.000Z",
+    "2026-08-01T03:00:48.000Z",
+    "2026-09-01T03:00:48.000Z",
+    "2026-10-01T03:00:48.000Z",
+    "2026-11-01T03:00:48.000Z"
+   ],
+   "neto": 17500440
+  },
+  {
+   "archivo": "16_CONSUMO_2025-2026.xlsx",
+   "filas": 309,
+   "salteadas": 0,
+   "fileHash": "cd12d46e",
+   "periodos": [
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+   ],
+   "fechas": [
+    "2025-07-01T03:00:48.000Z",
+    "2025-08-01T03:00:48.000Z",
+    "2025-09-01T03:00:48.000Z",
+    "2025-10-01T03:00:48.000Z",
+    "2025-11-01T03:00:48.000Z",
+    "2025-12-01T03:00:48.000Z",
+    "2026-01-01T03:00:48.000Z",
+    "2026-02-01T03:00:48.000Z",
+    "2026-03-01T03:00:48.000Z",
+    "2026-04-01T03:00:48.000Z",
+    "2026-05-01T03:00:48.000Z",
+    "2026-06-01T03:00:48.000Z"
+   ],
+   "neto": 41678862
+  },
+  {
+   "archivo": "16_CONSUMO_2026-2027.xlsx",
+   "filas": 91,
+   "salteadas": 0,
+   "fileHash": "30e6baf1",
+   "periodos": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "fechas": [
+    "2026-07-01T03:00:48.000Z",
+    "2026-08-01T03:00:48.000Z",
+    "2026-09-01T03:00:48.000Z",
+    "2026-10-01T03:00:48.000Z",
+    "2026-11-01T03:00:48.000Z"
+   ],
+   "neto": 11803735
+  },
+  {
+   "archivo": "17_CONSUMO_2025-2026.xlsx",
+   "filas": 304,
+   "salteadas": 0,
+   "fileHash": "2e86b86e",
+   "periodos": [
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+   ],
+   "fechas": [
+    "2025-07-01T03:00:48.000Z",
+    "2025-08-01T03:00:48.000Z",
+    "2025-09-01T03:00:48.000Z",
+    "2025-10-01T03:00:48.000Z",
+    "2025-11-01T03:00:48.000Z",
+    "2025-12-01T03:00:48.000Z",
+    "2026-01-01T03:00:48.000Z",
+    "2026-02-01T03:00:48.000Z",
+    "2026-03-01T03:00:48.000Z",
+    "2026-04-01T03:00:48.000Z",
+    "2026-05-01T03:00:48.000Z",
+    "2026-06-01T03:00:48.000Z"
+   ],
+   "neto": 35854850
+  },
+  {
+   "archivo": "17_CONSUMO_2026-2027.xlsx",
+   "filas": 99,
+   "salteadas": 0,
+   "fileHash": "cc111cb2",
+   "periodos": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "fechas": [
+    "2026-07-01T03:00:48.000Z",
+    "2026-08-01T03:00:48.000Z",
+    "2026-09-01T03:00:48.000Z",
+    "2026-10-01T03:00:48.000Z",
+    "2026-11-01T03:00:48.000Z"
+   ],
+   "neto": 14947831
+  },
+  {
+   "archivo": "36_CONSUMO_2025-2026.xlsx",
+   "filas": 312,
+   "salteadas": 0,
+   "fileHash": "7bc68d6a",
+   "periodos": [
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+   ],
+   "fechas": [
+    "2025-07-01T03:00:48.000Z",
+    "2025-08-01T03:00:48.000Z",
+    "2025-09-01T03:00:48.000Z",
+    "2025-10-01T03:00:48.000Z",
+    "2025-11-01T03:00:48.000Z",
+    "2025-12-01T03:00:48.000Z",
+    "2026-01-01T03:00:48.000Z",
+    "2026-02-01T03:00:48.000Z",
+    "2026-03-01T03:00:48.000Z",
+    "2026-04-01T03:00:48.000Z",
+    "2026-05-01T03:00:48.000Z",
+    "2026-06-01T03:00:48.000Z"
+   ],
+   "neto": 38152911
+  },
+  {
+   "archivo": "36_CONSUMO_2026-2027.xlsx",
+   "filas": 110,
+   "salteadas": 0,
+   "fileHash": "671a4a53",
+   "periodos": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "fechas": [
+    "2026-07-01T03:00:48.000Z",
+    "2026-08-01T03:00:48.000Z",
+    "2026-09-01T03:00:48.000Z",
+    "2026-10-01T03:00:48.000Z",
+    "2026-11-01T03:00:48.000Z"
+   ],
+   "neto": 16261170
+  },
+  {
+   "archivo": "39_CONSUMO_2025-2026.xlsx",
+   "filas": 308,
+   "salteadas": 0,
+   "fileHash": "ab5f6139",
+   "periodos": [
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+   ],
+   "fechas": [
+    "2025-07-01T03:00:48.000Z",
+    "2025-08-01T03:00:48.000Z",
+    "2025-09-01T03:00:48.000Z",
+    "2025-10-01T03:00:48.000Z",
+    "2025-11-01T03:00:48.000Z",
+    "2025-12-01T03:00:48.000Z",
+    "2026-01-01T03:00:48.000Z",
+    "2026-02-01T03:00:48.000Z",
+    "2026-03-01T03:00:48.000Z",
+    "2026-04-01T03:00:48.000Z",
+    "2026-05-01T03:00:48.000Z",
+    "2026-06-01T03:00:48.000Z"
+   ],
+   "neto": 35628737
+  },
+  {
+   "archivo": "39_CONSUMO_2026-2027.xlsx",
+   "filas": 110,
+   "salteadas": 0,
+   "fileHash": "abb8f189",
+   "periodos": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "fechas": [
+    "2026-07-01T03:00:48.000Z",
+    "2026-08-01T03:00:48.000Z",
+    "2026-09-01T03:00:48.000Z",
+    "2026-10-01T03:00:48.000Z",
+    "2026-11-01T03:00:48.000Z"
+   ],
+   "neto": 14421934
+  },
+  {
+   "archivo": "43_CONSUMO_2025-2026.xlsx",
+   "filas": 305,
+   "salteadas": 0,
+   "fileHash": "84b34014",
+   "periodos": [
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+   ],
+   "fechas": [
+    "2025-07-01T03:00:00.000Z",
+    "2025-08-01T03:00:00.000Z",
+    "2025-09-01T03:00:00.000Z",
+    "2025-10-01T03:00:00.000Z",
+    "2025-11-01T03:00:00.000Z",
+    "2025-12-01T03:00:00.000Z",
+    "2026-01-01T03:00:00.000Z",
+    "2026-02-01T03:00:00.000Z",
+    "2026-03-01T03:00:00.000Z",
+    "2026-04-01T03:00:00.000Z",
+    "2026-05-01T03:00:00.000Z",
+    "2026-06-01T03:00:00.000Z"
+   ],
+   "neto": 34115689
+  },
+  {
+   "archivo": "43_CONSUMO_2026-2027.xlsx",
+   "filas": 108,
+   "salteadas": 0,
+   "fileHash": "10e19008",
+   "periodos": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "fechas": [
+    "2026-07-01T03:00:00.000Z",
+    "2026-08-01T03:00:00.000Z",
+    "2026-09-01T03:00:00.000Z",
+    "2026-10-01T03:00:00.000Z",
+    "2026-11-01T03:00:00.000Z"
+   ],
+   "neto": 12900126
+  }
+ ],
+ "filasTotales": 2647,
+ "hashDeClaves": "44c734e3",
+ "base": {
+  "cantidad": 86,
+  "hashDeIds": "71659e46",
+  "clientes": [
+   "039 | 39005 | activo | -",
+   "15 | 15001 | activo | -",
+   "15 | 15002 | activo | -",
+   "15 | 15003 | activo | -",
+   "15 | 15004 | activo | -",
+   "15 | 15005 | activo | -",
+   "15 | 15006 | activo | -",
+   "15 | 15007 | activo | -",
+   "15 | 15008 | activo | -",
+   "15 | 15009 | activo | -",
+   "15 | 15010 | activo | -",
+   "15 | 15011 | activo | -",
+   "15 | 15012 | activo | inactivo",
+   "15 | 15013 | NO activo | -",
+   "15 | 15014 | activo | -",
+   "16 | 16001 | activo | -",
+   "16 | 16002 | activo | -",
+   "16 | 16003 | activo | -",
+   "16 | 16004 | activo | -",
+   "16 | 16005 | activo | -",
+   "16 | 16006 | activo | -",
+   "16 | 16007 | activo | -",
+   "16 | 16008 | activo | -",
+   "16 | 16009 | activo | -",
+   "16 | 16010 | activo | -",
+   "16 | 16011 | activo | -",
+   "16 | 16012 | activo | inactivo",
+   "16 | 16013 | NO activo | -",
+   "16 | 16014 | activo | -",
+   "17 | 17001 | activo | -",
+   "17 | 17002 | activo | -",
+   "17 | 17003 | activo | -",
+   "17 | 17004 | activo | -",
+   "17 | 17005 | activo | -",
+   "17 | 17006 | activo | -",
+   "17 | 17007 | activo | -",
+   "17 | 17008 | activo | -",
+   "17 | 17009 | activo | -",
+   "17 | 17010 | activo | -",
+   "17 | 17011 | activo | -",
+   "17 | 17012 | activo | inactivo",
+   "17 | 17013 | NO activo | -",
+   "17 | 17014 | activo | -",
+   "36 | 36001 | activo | -",
+   "36 | 36002 | activo | -",
+   "36 | 36003 | activo | -",
+   "36 | 36004 | activo | -",
+   "36 | 36005 | activo | -",
+   "36 | 36006 | activo | -",
+   "36 | 36007 | activo | -",
+   "36 | 36008 | activo | -",
+   "36 | 36009 | activo | -",
+   "36 | 36010 | activo | -",
+   "36 | 36011 | activo | -",
+   "36 | 36012 | activo | inactivo",
+   "36 | 36013 | NO activo | -",
+   "36 | 36014 | activo | -",
+   "39 | 39001 | activo | -",
+   "39 | 39002 | activo | -",
+   "39 | 39003 | activo | -",
+   "39 | 39004 | activo | -",
+   "39 | 39006 | activo | -",
+   "39 | 39007 | activo | -",
+   "39 | 39008 | activo | -",
+   "39 | 39009 | activo | -",
+   "39 | 39010 | activo | -",
+   "39 | 39011 | activo | -",
+   "39 | 39012 | activo | inactivo",
+   "39 | 39013 | NO activo | -",
+   "39 | 39014 | activo | -",
+   "43 | 43001 | activo | -",
+   "43 | 43002 | activo | -",
+   "43 | 43003 | activo | -",
+   "43 | 43004 | activo | -",
+   "43 | 43005 | activo | -",
+   "43 | 43006 | activo | -",
+   "43 | 43007 | activo | -",
+   "43 | 43008 | activo | -",
+   "43 | 43009 | activo | -",
+   "43 | 43010 | activo | -",
+   "43 | 43011 | activo | -",
+   "43 | 43012 | activo | inactivo",
+   "43 | 43013 | NO activo | -",
+   "43 | 43014 | activo | -",
+   "43 | ALTA 1 | activo | -",
+   "43 | ALTA 2 | activo | -"
+  ]
+ },
+ "precios": [
+  {
+   "archivo": "LISTA_ESTUCHADOS_2026-12.xlsx",
+   "cantidad": 11,
+   "productos": [
+    "1101 | 9800 | ANTIHIPERGLUCEMIANTES",
+    "1102 | 14200 | ANTIHIPERGLUCEMIANTES",
+    "1201 | 8600 | ANTIHIPERTENSIVOS Y ANTIANGINOSOS",
+    "1202 | 11900 | ANTIHIPERTENSIVOS Y ANTIANGINOSOS",
+    "1203 | 7900 | ANTIHIPERTENSIVOS Y ANTIANGINOSOS",
+    "1301 | 18400 | ANTIAGREGANTE PLAQUETARIO",
+    "1401 | 15600 | HIPOLIPEMIANTES",
+    "1402 | 21300 | HIPOLIPEMIANTES",
+    "1501 | 6400 | ANALGESICOS",
+    "1502 | 5200 | ANALGESICOS",
+    "1601 | 9100 | ANTIBIOTICOS"
+   ]
+  },
+  {
+   "archivo": "LISTA_HOSPITALARIOS_2026-12.xlsx",
+   "cantidad": 2,
+   "productos": [
+    "2101 | 3900 | -",
+    "2102 | 46800 | -"
+   ]
+  }
+ ],
+ "kpis": {
+  "totalNeto": 323915487,
+  "totalDescuento": 322518,
+  "clientes": 86,
+  "referencias": 13,
+  "facs": 27796,
+  "promedioMensualGeneral": 17995304.83,
+  "promedioDiarioCarga": 14723431.23
+ },
+ "inactividad": [
+  "15 | 15012 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "16 | 16012 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "17 | 17012 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "36 | 36012 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "39 | 39012 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "43 | 43012 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "15 | 15013 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "16 | 16013 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "17 | 17013 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "36 | 36013 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "39 | 39013 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "43 | 43013 | consecutivos 18 | critical | mes actual inactivo | total 18",
+  "15 | 15011 | consecutivos 7 | critical | mes actual inactivo | total 7",
+  "16 | 16011 | consecutivos 7 | critical | mes actual inactivo | total 7",
+  "17 | 17011 | consecutivos 7 | critical | mes actual inactivo | total 7",
+  "36 | 36011 | consecutivos 7 | critical | mes actual inactivo | total 7",
+  "39 | 39011 | consecutivos 7 | critical | mes actual inactivo | total 7",
+  "43 | 43011 | consecutivos 7 | critical | mes actual inactivo | total 7",
+  "15 | 15009 | consecutivos 3 | danger | mes actual inactivo | total 3",
+  "16 | 16009 | consecutivos 3 | danger | mes actual inactivo | total 3",
+  "17 | 17009 | consecutivos 3 | danger | mes actual inactivo | total 3",
+  "36 | 36009 | consecutivos 3 | danger | mes actual inactivo | total 3",
+  "39 | 39009 | consecutivos 3 | danger | mes actual inactivo | total 3",
+  "43 | 43009 | consecutivos 3 | danger | mes actual inactivo | total 3",
+  "15 | 15014 | consecutivos 2 | warning | mes actual inactivo | total 10",
+  "17 | 17014 | consecutivos 2 | warning | mes actual inactivo | total 10",
+  "43 | 43014 | consecutivos 2 | warning | mes actual inactivo | total 10",
+  "15 | 15010 | consecutivos 2 | warning | mes actual inactivo | total 2",
+  "16 | 16010 | consecutivos 2 | warning | mes actual inactivo | total 2",
+  "17 | 17010 | consecutivos 2 | warning | mes actual inactivo | total 2",
+  "36 | 36010 | consecutivos 2 | warning | mes actual inactivo | total 2",
+  "39 | 39010 | consecutivos 2 | warning | mes actual inactivo | total 2",
+  "43 | 43010 | consecutivos 2 | warning | mes actual inactivo | total 2",
+  "17 | 17003 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "39 | 39003 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "16 | 16001 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "17 | 17001 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "39 | 39001 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "15 | 15004 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "16 | 16004 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "36 | 36004 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "39 | 39004 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "43 | 43004 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "16 | 16007 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "17 | 17007 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "39 | 39007 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "43 | 43007 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "15 | 15006 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "17 | 17006 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "36 | 36006 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "39 | 39006 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "43 | 43006 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "15 | 15005 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "039 | 39005 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "43 | 43008 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "16 | 16002 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "17 | 17002 | consecutivos 1 | ok | mes actual inactivo | total 1",
+  "43 | ALTA 2 | consecutivos 0 | ok | mes actual activo | total 16",
+  "43 | ALTA 1 | consecutivos 0 | ok | mes actual activo | total 14",
+  "16 | 16014 | consecutivos 0 | ok | mes actual activo | total 9",
+  "36 | 36014 | consecutivos 0 | ok | mes actual activo | total 9",
+  "39 | 39014 | consecutivos 0 | ok | mes actual activo | total 9",
+  "15 | 15003 | consecutivos 0 | ok | mes actual activo | total 0",
+  "16 | 16003 | consecutivos 0 | ok | mes actual activo | total 0",
+  "36 | 36003 | consecutivos 0 | ok | mes actual activo | total 0",
+  "43 | 43003 | consecutivos 0 | ok | mes actual activo | total 0",
+  "15 | 15001 | consecutivos 0 | ok | mes actual activo | total 0",
+  "36 | 36001 | consecutivos 0 | ok | mes actual activo | total 0",
+  "43 | 43001 | consecutivos 0 | ok | mes actual activo | total 0",
+  "17 | 17004 | consecutivos 0 | ok | mes actual activo | total 0",
+  "15 | 15007 | consecutivos 0 | ok | mes actual activo | total 0",
+  "36 | 36007 | consecutivos 0 | ok | mes actual activo | total 0",
+  "16 | 16006 | consecutivos 0 | ok | mes actual activo | total 0",
+  "16 | 16005 | consecutivos 0 | ok | mes actual activo | total 0",
+  "17 | 17005 | consecutivos 0 | ok | mes actual activo | total 0",
+  "36 | 36005 | consecutivos 0 | ok | mes actual activo | total 0",
+  "43 | 43005 | consecutivos 0 | ok | mes actual activo | total 0",
+  "15 | 15008 | consecutivos 0 | ok | mes actual activo | total 0",
+  "16 | 16008 | consecutivos 0 | ok | mes actual activo | total 0",
+  "17 | 17008 | consecutivos 0 | ok | mes actual activo | total 0",
+  "36 | 36008 | consecutivos 0 | ok | mes actual activo | total 0",
+  "39 | 39008 | consecutivos 0 | ok | mes actual activo | total 0",
+  "15 | 15002 | consecutivos 0 | ok | mes actual activo | total 0",
+  "36 | 36002 | consecutivos 0 | ok | mes actual activo | total 0",
+  "39 | 39002 | consecutivos 0 | ok | mes actual activo | total 0",
+  "43 | 43002 | consecutivos 0 | ok | mes actual activo | total 0"
+ ],
+ "inactivosPorMes": [
+  {
+   "period": "2025-07",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2025-08",
+   "activos": 72,
+   "inactivos": 2,
+   "totalBase": 74
+  },
+  {
+   "period": "2025-09",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2025-10",
+   "activos": 72,
+   "inactivos": 2,
+   "totalBase": 74
+  },
+  {
+   "period": "2025-11",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2025-12",
+   "activos": 72,
+   "inactivos": 2,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-01",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-02",
+   "activos": 72,
+   "inactivos": 2,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-03",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-04",
+   "activos": 72,
+   "inactivos": 2,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-05",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-06",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-07",
+   "activos": 60,
+   "inactivos": 14,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-08",
+   "activos": 66,
+   "inactivos": 8,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-09",
+   "activos": 61,
+   "inactivos": 13,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-10",
+   "activos": 61,
+   "inactivos": 13,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-11",
+   "activos": 50,
+   "inactivos": 24,
+   "totalBase": 74
+  },
+  {
+   "period": "2026-12",
+   "activos": 29,
+   "inactivos": 45,
+   "totalBase": 74
+  }
+ ],
+ "alertasSemestrales": [
+  "FARMACIA LA ESTACIÓN 16 | 387464.5 -> 132194 | -65.88",
+  "FARMACIA LA ESTACIÓN 17 | 460949.33 -> 186433.5 | -59.55",
+  "FARMACIA MORENO 39 | 401777 -> 166367.5 | -58.59",
+  "FARMACIA LAS HERAS 16 | 484732.33 -> 219588.33 | -54.7",
+  "FARMACIA DEL SOL 43 | 333530.67 -> 188458.17 | -43.5",
+  "FARMACIA SARMIENTO 39 | 291404.67 -> 166244 | -42.95",
+  "FARMACIA DEL PUERTO 15 | 337140.8 -> 197356.83 | -41.46",
+  "FARMACIA SARMIENTO 36 | 453829 -> 273346 | -39.77",
+  "FARMACIA MORENO 17 | 258295.5 -> 156719.83 | -39.33",
+  "FARMACIA MITRE 36 | 261460 -> 176528.67 | -32.48",
+  "FARMACIA SARMIENTO 43 | 299999.33 -> 203025 | -32.32"
+ ]
+}
