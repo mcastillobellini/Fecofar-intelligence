@@ -1,12 +1,15 @@
 import * as XLSX from 'xlsx';
 import { CommercialRow, ImportSummary, ClientBaseRow } from '@/lib/types';
 import { hashKey, safeNumber, safeString, shortHash, toPeriodLabel } from '@/lib/utils';
+import { fechaComoSheetJS018 } from '@/lib/sheetjs-fechas';
 
 const LEFT_BLOCK = { code: 0, fac: 1, referencia: 2, price: 4 };
 const RIGHT_BLOCK = { code: 8, fac: 9, referencia: 10, price: 12 };
 
 function normalizeDate(value: unknown): string {
-  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString();
+  // Ver lib/sheetjs-fechas.ts: la fecha entra en importKey y tiene que
+  // seguir saliendo igual que con SheetJS 0.18.5.
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return fechaComoSheetJS018(value).toISOString();
   if (typeof value === 'number') {
     const parsed = XLSX.SSF.parse_date_code(value);
     if (parsed) return new Date(parsed.y, parsed.m - 1, parsed.d).toISOString();

@@ -1,6 +1,7 @@
 import * as XLSX from 'xlsx';
 import { CommercialRow, HistoricalImportSummary, HistoricalImportWarning } from '@/lib/types';
 import { hashKey, safeNumber, safeString, shortHash, monthKey } from '@/lib/utils';
+import { fechaComoSheetJS018 } from '@/lib/sheetjs-fechas';
 
 // --- Lectura de fechas ----------------------------------------------------
 // Date() de JavaScript NO entiende nombres de mes en español, y además es
@@ -65,7 +66,9 @@ function parseMesEspanol(text: string, ejercicio?: string): string | null {
 }
 
 function normalizeFecha(value: unknown, ejercicio?: string): string {
-  if (value instanceof Date) return esFechaPlausible(value) ? value.toISOString() : '';
+  // Igual que en excel-parser.ts: se conserva la fecha exacta que entregaba
+  // SheetJS 0.18.5 para que lo guardado en la base no cambie (ver lib/sheetjs-fechas.ts).
+  if (value instanceof Date) return esFechaPlausible(value) ? fechaComoSheetJS018(value).toISOString() : '';
   if (typeof value === 'number') {
     const parsed = XLSX.SSF.parse_date_code(value);
     if (parsed) {
