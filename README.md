@@ -27,25 +27,22 @@ cd Fecofar-intelligence
 # 2. Instalar dependencias
 npm install
 
-# 3. Crear el archivo de credenciales
-cp .env.example .env.local        # en Windows (CMD): copy .env.example .env.local
-```
-Abrir `.env.local` y completar:
-```
-NEXT_PUBLIC_SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-```
-> Las credenciales **no** están en el repo: pedíselas a Mauricio por privado.
-> Sin ellas la app arranca en modo demo (guarda en `localStorage` y no ve los datos reales).
-
-```bash
-# 4. Levantar la app
+# 3. Levantar la app
 npm run dev
 ```
 Abrir http://localhost:3000
 
+## Modo demo (colaboradores)
+Los colaboradores trabajan en **modo demo**: **no creen el archivo `.env.local`**.
+Sin ese archivo la app no se conecta a la base real:
+- En la pantalla de ingreso, poné cualquier email y contraseña y tocá **Entrar**.
+- Los datos se guardan solo en tu navegador (`localStorage`). Para probar, cargá Excel de ejemplo desde la app.
+- Nada de lo que hagas en demo toca la base de producción.
+
+> Solo el responsable del proyecto usa `.env.local` con las claves de Supabase (producción).
+
 ## Base de datos (Supabase)
-**Si usás el mismo proyecto de Supabase que Mauricio, no corras nada**: la base ya está creada y con datos.
+**No corras nada contra la base de producción.** Esto es solo para el responsable del proyecto.
 
 Solo para montar un proyecto de Supabase **nuevo y vacío**, ejecutar en el SQL Editor, en este orden:
 1. `supabase/schema.sql`
@@ -56,7 +53,6 @@ Solo para montar un proyecto de Supabase **nuevo y vacío**, ejecutar en el SQL 
 Cambios nuevos a la base: agregar un archivo numerado en `supabase/migrations/` (ej. `005_...sql`) y avisar antes de ejecutarlo, porque la base es compartida.
 
 ## Problemas comunes
-- **La app muestra datos de demo** → falta `.env.local` o tiene mal las claves. Después de editarlo, cortar (`Ctrl+C`) y volver a correr `npm run dev`.
 - **`npm` no se reconoce** → instalar Node.js y reabrir la terminal.
 - **Puerto 3000 ocupado** → `npm run dev -- -p 3001`
 
@@ -79,7 +75,7 @@ git add -A
 git commit -m "Descripción del cambio"
 git push -u origin feature/nombre-cambio
 ```
-Después, en GitHub, abrir un **Pull Request** hacia `main` para que el otro lo revise.
+Después, en GitHub, abrir un **Pull Request** hacia `main`. **`main` la integra solo Mauricio**: nunca hacer push directo a `main`.
 Nunca subir `.env.local` ni `node_modules` (el `.gitignore` ya los excluye).
 
 ## Pendiente
