@@ -88,7 +88,7 @@ Se porta el patrón, no los archivos: Cody es JSX con Vite y esto es TSX con Nex
   | `useFlipRows` (reordenar filas animado) | `hooks/useFlipRows.js` |
 
   La animación del login y del layout de Cody está en `pages/admin/AdminLogin.jsx` y `pages/admin/AdminLayout.jsx`.
-- **Librerías de movimiento [mía]:** keyframes de CSS en `app/globals.css` para todo lo repetible, más **anime.js 4** (la misma librería que usa Cody) para lo secuenciado: la ola del login y el resorte de la barra lateral. Los contadores van con `requestAnimationFrame`, como `Numero`. Ojo: anime.js 4 cambió nombres respecto de la v3 (`easing` pasó a `ease` y `complete` a `onComplete`). Todo el movimiento se apaga con `prefers-reduced-motion: reduce`.
+- **Librerías de movimiento [mía]:** keyframes de CSS en `app/globals.css` para todo lo repetible, más **anime.js** (la misma librería que usa Cody; se instaló la v5, la vigente al implementar; se usan `animate`, `stagger` y `spring`) para lo secuenciado: la ola del login y el resorte de la barra lateral. Los contadores van con `requestAnimationFrame`, como `Numero`. Ojo: anime.js 4 cambió nombres respecto de la v3 (`easing` pasó a `ease` y `complete` a `onComplete`). Todo el movimiento se apaga con `prefers-reduced-motion: reduce`.
 
 ### 4.2 Lo que viene de FECOFAR (fecofar.com.ar, variables `:root` del sitio)
 
@@ -269,6 +269,7 @@ Cada arreglo lleva una prueba que falla antes y pasa después (sección 8).
 
 - **1. Dependencias** (primer commit, aprobado el 7/12):
   - Next.js a la última 15.x con el parche de CVE-2025-66478, con React y `eslint-config-next` compatibles. La versión exacta se resuelve al planificar.
+    - Resuelto al implementar: main ya traía 15.1.12, con ese parche. Se subió a 15.5.29, la última 15.x, con React 19.0.9; el proyecto no usa `eslint-config-next`. El resultado de `npm audit` está en `docs/superpowers/plans/verificacion-2026-12-07.md`.
   - `xlsx` a la versión que distribuye SheetJS desde su CDN.
   - Antes de seguir: `npm audit` sin críticos y comprobar que los archivos de ejemplo (sección 8) se leen igual que con la versión anterior, con fechas, montos y cantidad de renglones idénticos.
 - **3. Fechas:**
