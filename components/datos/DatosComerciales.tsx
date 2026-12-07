@@ -197,22 +197,12 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
       return;
     }
 
-    const cortarSesion = window.localStorage.getItem(NO_RECORDAR_KEY) === '1' && !window.sessionStorage.getItem(PESTANA_KEY);
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (data.session?.user && cortarSesion) {
-        window.localStorage.removeItem(NO_RECORDAR_KEY);
-        await supabase.auth.signOut();
-        return;
-      }
-      if (data.session?.user) {
-        setSesion({ email: data.session.user.email ?? '', demo: false });
-        setEstado('con_sesion');
-      } else {
-        setEstado('sin_sesion');
-      }
-    });
+    // "Recordarme" apagado y pestaña nueva: la sesión guardada se corta antes
+    // de mostrar o traer nada. Mientras tanto el listener no abre la sesión.
+    let cortando = window.localStorage.getItem(NO_RECORDAR_KEY) === '1' && !window.sessionStorage.getItem(PESTANA_KEY);
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, sessionData) => {
+      if (cortando) return;
       if (sessionData?.user) {
         setSesion({ email: sessionData.user.email ?? '', demo: false });
         setEstado('con_sesion');
@@ -223,6 +213,29 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
         setEstado('sin_sesion');
       }
     });
+
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (cortando) {
+        if (data.session?.user) {
+          // scope local: borra los tokens de este navegador aunque falle la red.
+          const { error } = await supabase.auth.signOut({ scope: 'local' });
+          if (!error) window.localStorage.removeItem(NO_RECORDAR_KEY);
+        } else {
+          window.localStorage.removeItem(NO_RECORDAR_KEY);
+        }
+        cortando = false;
+        setSesion(null);
+        setEstado('sin_sesion');
+        return;
+      }
+      if (data.session?.user) {
+        setSesion({ email: data.session.user.email ?? '', demo: false });
+        setEstado('con_sesion');
+      } else {
+        setEstado('sin_sesion');
+      }
+    });
+
     return () => listener.subscription.unsubscribe();
   }, [refrescarPrecios, traerDeSupabase]);
 
