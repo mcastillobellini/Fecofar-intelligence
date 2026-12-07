@@ -45,6 +45,9 @@ import { ordenarZonas } from '@/lib/ejercicio';
 import type { ClientBaseRow, ClientInactivityRow, CommercialRow, HistoricalImportSummary, ImportSummary } from '@/lib/types';
 
 const DEMO_SESION_KEY = 'fecofar_demo_sesion';
+// "Recordarme" apagado: la sesión se corta al cerrar la pestaña.
+const NO_RECORDAR_KEY = 'fecofar_no_recordar';
+const PESTANA_KEY = 'fecofar_pestana_abierta';
 
 export type EstadoSesion = 'cargando' | 'sin_sesion' | 'con_sesion';
 export type Sesion = { email: string; demo: boolean };
@@ -107,7 +110,7 @@ type Datos = {
   zonasConDatos: string[];
   sincronizando: boolean;
   errorSincronizacion: string;
-  ingresar: (email: string, password: string) => Promise<void>;
+  ingresar: (email: string, password: string, recordar?: boolean) => Promise<void>;
   salir: () => Promise<void>;
   analizar: (tipo: TipoCarga, file: File, opciones?: OpcionesCarga) => Promise<Analisis>;
   confirmar: (analisis: Analisis) => Promise<string>;
@@ -183,7 +186,7 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
       // Modo demo: cualquier email entra, y la "sesión" dura lo que la pestaña.
-      const email = window.sessionStorage.getItem(DEMO_SESION_KEY);
+      const email = window.sessionStorage.getItem(DEMO_SESION_KEY) ?? window.localStorage.getItem(DEMO_SESION_KEY);
       if (email) {
         setSesion({ email, demo: true });
         setEstado('con_sesion');
@@ -194,7 +197,13 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
       return;
     }
 
-    supabase.auth.getSession().then(({ data }) => {
+    const cortarSesion = window.localStorage.getItem(NO_RECORDAR_KEY) === '1' && !window.sessionStorage.getItem(PESTANA_KEY);
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session?.user && cortarSesion) {
+        window.localStorage.removeItem(NO_RECORDAR_KEY);
+        await supabase.auth.signOut();
+        return;
+      }
       if (data.session?.user) {
         setSesion({ email: data.session.user.email ?? '', demo: false });
         setEstado('con_sesion');
@@ -221,11 +230,13 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
   const alertas = useMemo(() => alertasPriorizadas(inactivos, caidasSemestrales(rows, inactivos)), [rows, inactivos]);
   const zonasConDatos = useMemo(() => zonasDe(rows), [rows]);
 
-  const ingresar = useCallback(async (email: string, password: string) => {
+  const ingresar = useCallback(async (email: string, password: string, recordar = true) => {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
       const nombre = email.trim() || 'demo@local';
       window.sessionStorage.setItem(DEMO_SESION_KEY, nombre);
+      if (recordar) window.localStorage.setItem(DEMO_SESION_KEY, nombre);
+      else window.localStorage.removeItem(DEMO_SESION_KEY);
       setSesion({ email: nombre, demo: true });
       setEstado('con_sesion');
       return;
@@ -234,12 +245,17 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
     if (error) {
       throw new Error(error.message === 'Invalid login credentials' ? 'El email o la contraseña no coinciden.' : error.message);
     }
+    window.sessionStorage.setItem(PESTANA_KEY, '1');
+    if (recordar) window.localStorage.removeItem(NO_RECORDAR_KEY);
+    else window.localStorage.setItem(NO_RECORDAR_KEY, '1');
   }, []);
 
   const salir = useCallback(async () => {
     const supabase = getSupabaseBrowserClient();
     if (supabase && !demo) await supabase.auth.signOut();
     window.sessionStorage.removeItem(DEMO_SESION_KEY);
+    window.localStorage.removeItem(DEMO_SESION_KEY);
+    window.sessionStorage.removeItem(PESTANA_KEY);
     setSesion(null);
     setEstado('sin_sesion');
   }, [demo]);

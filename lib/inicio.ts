@@ -101,6 +101,10 @@ export type ResumenInicio = {
   criticos: number;
   acumuladoEjercicio: number;
   acumuladoAnterior: number;
+  /** Meses cerrados del ejercicio (antes del actual) contra los mismos del anterior, para comparar parejo. */
+  mesesCerrados: string[];
+  acumuladoCerrado: number;
+  acumuladoCerradoAnterior: number;
 };
 
 export function resumenInicio(
@@ -126,6 +130,9 @@ export function resumenInicio(
   const periodos = periodosEjercicio(hoy);
   const transcurridos = new Set(periodos.filter((p) => p <= periodo));
   const anteriores = new Set(Array.from(transcurridos).map(periodoAnioAnterior));
+  const cerrados = periodos.filter((p) => p < periodo);
+  const cerradosSet = new Set(cerrados);
+  const cerradosAnteriores = new Set(cerrados.map(periodoAnioAnterior));
 
   const enControl = inactivos.filter((r) => r.currentMonthInactive);
   return {
@@ -143,6 +150,9 @@ export function resumenInicio(
     criticos: enControl.filter((r) => r.consecutiveInactiveMonths >= 6).length,
     acumuladoEjercicio: rows.filter((row) => transcurridos.has(row.periodo)).reduce((acc, row) => acc + row.importeNetoSinIva, 0),
     acumuladoAnterior: rows.filter((row) => anteriores.has(row.periodo)).reduce((acc, row) => acc + row.importeNetoSinIva, 0),
+    mesesCerrados: cerrados,
+    acumuladoCerrado: rows.filter((row) => cerradosSet.has(row.periodo)).reduce((acc, row) => acc + row.importeNetoSinIva, 0),
+    acumuladoCerradoAnterior: rows.filter((row) => cerradosAnteriores.has(row.periodo)).reduce((acc, row) => acc + row.importeNetoSinIva, 0),
   };
 }
 

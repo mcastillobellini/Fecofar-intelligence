@@ -74,6 +74,19 @@ describe('resumen del Inicio', () => {
     expect(r.acumuladoEjercicio).toBe(1149);
   });
 
+  it('el acumulado comparable usa solo los meses cerrados de los dos ejercicios', () => {
+    const filas = [
+      fila('15', '2026-12-02T15:00:00.000Z', 100), // diciembre en curso: no entra
+      fila('15', '2026-08-10T15:00:00.000Z', 300, '2026-08'),
+      fila('15', '2025-08-10T15:00:00.000Z', 200, '2025-08'),
+      fila('15', '2025-12-10T15:00:00.000Z', 900, '2025-12'), // diciembre del anterior: tampoco
+    ];
+    const r = resumenInicio(filas, [], [], {}, '2026-12-07');
+    expect(r.mesesCerrados).toEqual(['2026-07', '2026-08', '2026-09', '2026-10', '2026-11']);
+    expect(r.acumuladoCerrado).toBe(300);
+    expect(r.acumuladoCerradoAnterior).toBe(200);
+  });
+
   it('la línea del ejercicio deja en blanco los meses que no llegaron y proyecta el actual', () => {
     const serie = serieEjercicio([fila('15', '2026-12-02T15:00:00.000Z', 500)], '2026-12-07');
     expect(serie[5]).toMatchObject({ mes: 'Dic', actual: 500 });
