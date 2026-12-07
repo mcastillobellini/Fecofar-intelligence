@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reportes · FECOFAR Intelligence</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Serif:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f5f7fb}
+*{box-sizing:border-box}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+@keyframes entrarIzq{from{opacity:0;transform:translateX(-20px)}}
+@keyframes crecerX{from{transform:scaleX(0)}}
+@keyframes crecerY{from{transform:scaleY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes barrido{from{transform:translateX(-150%) skewX(-20deg)}to{transform:translateX(350%) skewX(-20deg)}}
+.brillo{position:relative;overflow:hidden}.brillo:hover::after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:rgba(255,255,255,.28);animation:barrido .9s ease}
+.nav:hover{background:#edf1f8}.fila:hover{background:#f2f7fd}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #006da3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="min-height: 1100px; display: flex; flex-wrap: wrap; align-items: stretch; background: #f5f7fb; font-family: Manrope, system-ui, sans-serif; color: #0f214e">
+  <dc-import name="Sidebar" active="reportes" accent="{{accent}}" hint-size="264px,1100px"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px 48px; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; animation: subir .7s cubic-bezier(.22,1,.36,1) both">
+      <div>
+        <p style="margin: 0; font-size: 13px; color: #56627e">Ejercicio 2026–27 · julio a noviembre cerrados · <span style="padding: 2px 8px; border-radius: 99px; background: #e3f1fa; color: #006da3; font-weight: 700; font-size: 12px">Datos de ejemplo</span></p>
+        <h1 style="margin: 4px 0 0; font-family: 'Noto Serif', Georgia, serif; font-size: 32px; font-weight: 600">Reportes</h1>
+      </div>
+      <button type="button" class="brillo" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #0f214e; color: #ffffff; font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"></path></svg>Exportar CSV
+      </button>
+    </header>
+
+    <div role="tablist" aria-label="Tipo de reporte" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 16px; background: #eaeefb; width: fit-content; animation: subir .7s cubic-bezier(.22,1,.36,1) .08s both">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: {{t.bg}}; color: {{t.fg}}; box-shadow: {{t.sombra}}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .3s, color .3s, box-shadow .3s">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{vista.zona}}" hint-placeholder-val="{{ true }}">
+      <section style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; animation: subir .6s cubic-bezier(.22,1,.36,1) both">
+          <span style="font-size: 13px; font-weight: 700; color: #2b3b64; margin-right: 6px">Zona</span>
+          <sc-for list="{{zonasChips}}" as="z" hint-placeholder-count="6">
+            <button type="button" aria-pressed="{{z.sel}}" onClick="{{z.pick}}" style="height: 40px; min-width: 48px; padding: 0 12px; border-radius: 99px; border: 1px solid {{z.borde}}; background: {{z.bg}}; color: {{z.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .25s, color .25s">{{z.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+          <sc-for list="{{comparativos}}" as="c" hint-placeholder-count="3">
+            <article style="border-radius: 22px; background: {{c.fondo}}; border: 1px solid #e3e8f2; padding: 20px; display: flex; flex-direction: column; gap: 8px; animation: subir .6s cubic-bezier(.22,1,.36,1) {{c.delay}} both">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #006da3">{{c.titulo}}</span>
+              <span style="font-family: 'Noto Serif', Georgia, serif; font-size: 30px; font-weight: 600">$ {{c.actual}} M</span>
+              <span style="font-size: 14px; color: #2b3b64">contra $ {{c.anterior}} M</span>
+              <span style="width: fit-content; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: {{c.vBg}}; color: {{c.vFg}}">{{c.variacion}}</span>
+              <span style="font-size: 13px; color: #56627e; line-height: 1.45">{{c.nota}}</span>
+            </article>
+          </sc-for>
+        </div>
+        <div style="border-radius: 24px; background: #ffffff; border: 1px solid #e3e8f2; padding: 22px; display: flex; flex-direction: column; gap: 14px; animation: subir .6s cubic-bezier(.22,1,.36,1) .25s both">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline">
+            <h2 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 20px; font-weight: 600">Zona {{zonaSel}} · mes a mes</h2>
+            <div style="display: flex; gap: 14px; font-size: 13px; color: #2b3b64">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{accent}}"></span>2026–27</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #c3cde0"></span>2025–26</span>
+            </div>
+          </div>
+          <div role="img" aria-label="Barras mensuales de la zona {{zonaSel}}: ejercicio actual contra el anterior" style="height: 240px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid #e3e8f2; padding-top: 10px">
+            <sc-for list="{{barras}}" as="b" hint-placeholder-count="12">
+              <div style="flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; align-items: center">
+                <div style="width: 100%; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center; gap: 4px">
+                  <span style="width: 42%; height: {{b.hAnt}}%; border-radius: 6px 6px 2px 2px; background: #c3cde0; transform-origin: bottom; animation: crecerY .9s cubic-bezier(.22,1,.36,1) {{b.delay}} both"></span>
+                  <span style="width: 42%; height: {{b.hAct}}%; border-radius: 6px 6px 2px 2px; background: {{accent}}; transform-origin: bottom; animation: crecerY .9s cubic-bezier(.34,1.3,.64,1) {{b.delay2}} both"></span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: -6px">
+            <sc-for list="{{barras}}" as="b" hint-placeholder-count="12"><span style="flex: 1 1 0; text-align: center; font-size: 12px; color: #56627e">{{b.mes}}</span></sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{vista.lineas}}" hint-placeholder-val="{{ false }}">
+      <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <sc-for list="{{lineas}}" as="l" hint-placeholder-count="4">
+          <article style="border-radius: 22px; background: #ffffff; border: 1px solid #e3e8f2; padding: 22px; display: flex; flex-direction: column; gap: 12px; animation: subir .6s cubic-bezier(.22,1,.36,1) {{l.delay}} both">
+            <div style="display: flex; justify-content: space-between; gap: 10px; align-items: flex-start">
+              <h2 style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3">{{l.nombre}}</h2>
+              <span style="flex: 0 0 auto; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: {{l.vBg}}; color: {{l.vFg}}">{{l.var}}</span>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Noto Serif', Georgia, serif; font-size: 34px; font-weight: 600">{{l.part}} %</span><span style="font-size: 13px; color: #56627e">del total vendido · antes {{l.antes}} %</span></div>
+            <div style="height: 64px; display: flex; align-items: flex-end; gap: 6px">
+              <sc-for list="{{l.serie}}" as="s" hint-placeholder-count="5"><span style="flex: 1 1 0; height: {{s.h}}%; border-radius: 5px; background: {{s.c}}; transform-origin: bottom; animation: crecerY .8s cubic-bezier(.22,1,.36,1) {{s.d}} both"></span></sc-for>
+            </div>
+            <span style="font-size: 13px; color: #56627e">Jul–nov · $ {{l.monto}} M revaluado a lista de diciembre</span>
+          </article>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{vista.inactividad}}" hint-placeholder-val="{{ false }}">
+      <section style="display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 16px">
+        <div style="border-radius: 24px; background: #ffffff; border: 1px solid #e3e8f2; padding: 22px; display: flex; flex-direction: column; gap: 14px; overflow-x: auto; animation: subir .6s cubic-bezier(.22,1,.36,1) both">
+          <h2 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 20px; font-weight: 600">Compras mes a mes · 2026</h2>
+          <div style="display: grid; grid-template-columns: 220px repeat(12, minmax(28px, 1fr)); gap: 6px; align-items: center; min-width: 680px; font-size: 12px; color: #56627e">
+            <span></span>
+            <sc-for list="{{mesesCal}}" as="m" hint-placeholder-count="12"><span style="text-align: center">{{m}}</span></sc-for>
+          </div>
+          <sc-for list="{{mapa}}" as="r" hint-placeholder-count="7">
+            <div class="fila" style="display: grid; grid-template-columns: 220px repeat(12, minmax(28px, 1fr)); gap: 6px; align-items: center; min-width: 680px; border-radius: 10px">
+              <div style="line-height: 1.25; min-width: 0"><div style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.nombre}}</div><div style="font-size: 12px; color: #56627e">Zona {{r.zona}} · {{r.nivel}}</div></div>
+              <sc-for list="{{r.celdas}}" as="c" hint-placeholder-count="12"><span style="height: 28px; border-radius: 7px; background: {{c.bg}}; animation: pop .45s cubic-bezier(.34,1.45,.64,1) {{c.d}} both"></span></sc-for>
+            </div>
+          </sc-for>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #2b3b64">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{accent}}"></span>Compró</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #e3e8f2; border: 1px solid #c3cde0"></span>Sin compra</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{niveles}}" as="n" hint-placeholder-count="3">
+            <div style="border-radius: 20px; background: {{n.bg}}; padding: 18px; display: flex; justify-content: space-between; align-items: center; animation: entrarIzq .6s cubic-bezier(.16,1,.3,1) {{n.d}} both">
+              <div><div style="font-size: 14px; font-weight: 700; color: {{n.fg}}">{{n.titulo}}</div><div style="font-size: 13px; color: #2b3b64">{{n.detalle}}</div></div>
+              <span style="font-family: 'Noto Serif', Georgia, serif; font-size: 32px; font-weight: 600; color: {{n.fg}}">{{n.cant}}</span>
+            </div>
+          </sc-for>
+          <button type="button" style="height: 44px; border-radius: 12px; border: 1px solid #d2d9e7; background: #ffffff; font: inherit; font-size: 14px; font-weight: 700; color: #0f214e; cursor: pointer">Exportar inactivos (CSV)</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{vista.detalle}}" hint-placeholder-val="{{ false }}">
+      <section style="border-radius: 24px; background: #ffffff; border: 1px solid #e3e8f2; overflow-x: auto; animation: subir .6s cubic-bezier(.22,1,.36,1) both">
+        <div role="table" aria-label="Detalle de ventas" style="min-width: 900px; font-size: 14px">
+          <div role="rowgroup">
+            <div role="row" style="display: grid; grid-template-columns: 84px minmax(0, 1.4fr) 64px minmax(0, 1.6fr) 72px 104px 128px; align-items: center; background: #f5f7fb; color: #005b8a; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase"><div role="columnheader" style="padding: 14px 18px">Fecha</div><div role="columnheader" style="padding: 14px 12px">Cliente</div><div role="columnheader" style="padding: 14px 12px">Zona</div><div role="columnheader" style="padding: 14px 12px">Producto</div><div role="columnheader" style="padding: 14px 12px; text-align: right">Unid.</div><div role="columnheader" style="padding: 14px 12px; text-align: right">Dcto. 7 %</div><div role="columnheader" style="padding: 14px 18px; text-align: right">Neto s/IVA</div></div>
+          </div>
+          <div role="rowgroup">
+            <sc-for list="{{renglones}}" as="r" hint-placeholder-count="6">
+              <div role="row" class="fila" style="display: grid; grid-template-columns: 84px minmax(0, 1.4fr) 64px minmax(0, 1.6fr) 72px 104px 128px; align-items: center; border-top: 1px solid #edf1f8; animation: subir .5s cubic-bezier(.22,1,.36,1) {{r.d}} both"><div role="cell" style="padding: 13px 18px; white-space: nowrap">{{r.fecha}}</div><div role="cell" style="padding: 13px 12px; font-weight: 700">{{r.cliente}}</div><div role="cell" style="padding: 13px 12px">{{r.zona}}</div><div role="cell" style="padding: 13px 12px">{{r.prod}}</div><div role="cell" style="padding: 13px 12px; text-align: right">{{r.u}}</div><div role="cell" style="padding: 13px 12px; text-align: right; color: #56627e">{{r.dcto}}</div><div role="cell" style="padding: 13px 18px; text-align: right; font-weight: 700">{{r.neto}}</div></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-top: 1px solid #edf1f8; font-size: 13px; color: #56627e"><span>1–50 de 12.480 renglones</span><div style="display: flex; gap: 8px"><button type="button" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #d2d9e7; background: #ffffff; font: inherit; font-weight: 700; color: #0f214e">Anterior</button><button type="button" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #d2d9e7; background: #ffffff; font: inherit; font-weight: 700; color: #0f214e">Siguiente</button></div></div>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0082c2","options":["#0082c2","#778fdf","#15805a"]},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'zona', zona: '15' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#0082c2';
+    const coma = (v, d) => v.toFixed(d).replace('.', ',');
+    const pct = (v) => (v >= 0 ? '+' : '−') + coma(Math.abs(v), 1) + ' %';
+    const s = this.state;
+    const tabs = [['zona', 'Zona vs. ejercicio anterior'], ['lineas', 'Líneas terapéuticas'], ['inactividad', 'Inactividad'], ['detalle', 'Detalle de ventas']].map(([id, label]) => {
+      const on = s.tab === id;
+      return { label, sel: on ? 'true' : 'false', bg: on ? '#ffffff' : 'transparent', fg: on ? '#0f214e' : '#56627e', sombra: on ? '0 6px 16px -8px rgba(15,33,78,.35)' : 'none', pick: () => this.setState({ tab: id }) };
+    });
+    const share = { '15': 0.19, '16': 0.16, '17': 0.18, '36': 0.13, '39': 0.15, '43': 0.19 };
+    const mult = { '15': 1.0, '16': 0.92, '17': 1.05, '36': 0.88, '39': 1.12, '43': 1.02 };
+    const prev = [38.2, 40.1, 41.5, 43.0, 42.2, 46.8, 35.9, 37.4, 44.0, 41.2, 42.7, 40.5];
+    const curr = [41.0, 43.6, 44.2, 47.9, 45.8];
+    const z = s.zona;
+    const ant = prev.map((v) => v * share[z]);
+    const act = curr.map((v) => v * share[z] * mult[z]);
+    const max = Math.max.apply(null, ant.concat(act));
+    const meses = ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'];
+    const barras = meses.map((mes, i) => ({ mes, hAnt: Math.round((ant[i] / max) * 92), hAct: i < act.length ? Math.round((act[i] / max) * 92) : 0, delay: (0.2 + i * 0.05).toFixed(2) + 's', delay2: (0.28 + i * 0.05).toFixed(2) + 's' }));
+    const sum = (a) => a.reduce((x, y) => x + y, 0);
+    const actAcum = sum(act), antTotal = sum(ant), antComp = sum(ant.slice(0, 5));
+    const revAct = actAcum * 1.04, revAnt = antComp * 1.18;
+    const chip = (v) => (v >= 0 ? ['#e4f4ec', '#0f6a48'] : ['#fdeceb', '#a8322a']);
+    const v1 = (actAcum / antTotal - 1) * 100, v2 = (actAcum / antComp - 1) * 100, v3 = (revAct / revAnt - 1) * 100;
+    const comparativos = [
+      { titulo: 'Acumulado del ejercicio', actual: coma(actAcum, 1), anterior: coma(antTotal, 1), variacion: pct(v1), vBg: chip(v1)[0], vFg: chip(v1)[1], nota: 'Cinco meses contra el año anterior completo: sirve como avance, no para comparar.', fondo: '#ffffff', delay: '.1s' },
+      { titulo: 'Comparación real · jul–nov', actual: coma(actAcum, 1), anterior: coma(antComp, 1), variacion: pct(v2), vBg: chip(v2)[0], vFg: chip(v2)[1], nota: 'Los mismos meses en los dos ejercicios.', fondo: '#ffffff', delay: '.16s' },
+      { titulo: 'Revaluado a precios vigentes', actual: coma(revAct, 1), anterior: coma(revAnt, 1), variacion: pct(v3), vBg: chip(v3)[0], vFg: chip(v3)[1], nota: 'Unidades × lista de diciembre en ambos ejercicios: muestra el volumen real.', fondo: '#eaeefb', delay: '.22s' },
+    ];
+    const zonasChips = ['15', '16', '17', '36', '39', '43'].map((id) => {
+      const on = z === id;
+      return { label: id, sel: on ? 'true' : 'false', bg: on ? '#0f214e' : '#ffffff', fg: on ? '#ffffff' : '#2b3b64', borde: on ? '#0f214e' : '#d2d9e7', pick: () => this.setState({ zona: id }) };
+    });
+    const mkSerie = (vals) => vals.map((v, i) => ({ h: v, c: i === vals.length - 1 ? accent : '#0f214e', d: (0.2 + i * 0.06).toFixed(2) + 's' }));
+    const lineas = [
+      { nombre: 'Antihipertensivos y antianginosos', part: '14,8', antes: '15,4', var: '−0,6 pts', vBg: '#fdeceb', vFg: '#a8322a', monto: '33,9', serie: mkSerie([86, 92, 80, 88, 78]), delay: '.05s' },
+      { nombre: 'Antihiperglucemiantes', part: '11,2', antes: '9,8', var: '+1,4 pts', vBg: '#e4f4ec', vFg: '#0f6a48', monto: '25,6', serie: mkSerie([60, 66, 72, 78, 90]), delay: '.12s' },
+      { nombre: 'Hipolipemiantes', part: '9,6', antes: '8,7', var: '+0,9 pts', vBg: '#e4f4ec', vFg: '#0f6a48', monto: '22,0', serie: mkSerie([58, 62, 70, 66, 80]), delay: '.19s' },
+      { nombre: 'Antiagregante plaquetario', part: '4,1', antes: '3,8', var: '+0,3 pts', vBg: '#e4f4ec', vFg: '#0f6a48', monto: '9,4', serie: mkSerie([40, 44, 42, 48, 52]), delay: '.26s' },
+    ];
+    const mesesCal = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    const filasMapa = [
+      ['Farmacia San Martín', '16', 'Crítico · 6 meses', '111110000000'],
+      ['Farmacia Sol', '16', 'Baja manual', '111011010000'],
+      ['Farmacia del Pueblo', '36', 'Alto · 3 meses', '111111111000'],
+      ['Farmacia Central Norte', '17', 'Atención · 2 meses', '111111111100'],
+      ['Farmacia Moderna', '43', 'Activa', '111011111111'],
+      ['Farmacia del Centro', '15', 'Activa', '111111111111'],
+      ['Farmacia Italia', '15', 'Activa', '111111111111'],
+    ];
+    const mapa = filasMapa.map(([nombre, zona, nivel, bits], r) => ({ nombre, zona, nivel, celdas: bits.split('').map((b, c) => ({ bg: b === '1' ? accent : '#e3e8f2', d: (0.15 + c * 0.04 + r * 0.03).toFixed(2) + 's' })) }));
+    const niveles = [
+      { titulo: 'Crítico', detalle: '6 meses o más sin compra', cant: 9, bg: '#fdeceb', fg: '#a8322a', d: '.1s' },
+      { titulo: 'Alto', detalle: '3 a 5 meses sin compra', cant: 18, bg: '#fdf3dc', fg: '#8a5a00', d: '.18s' },
+      { titulo: 'Atención', detalle: '2 meses sin compra', cant: 31, bg: '#edf1f8', fg: '#2b3b64', d: '.26s' },
+    ];
+    const renglones = [
+      ['07/12', 'Farmacia Italia', '15', 'Losartán 50 mg x 30', 24, '$ 7.392', '$ 98.208'],
+      ['07/12', 'Farmacia Italia', '15', 'Metformina 850 mg x 60', 18, '$ 4.410', '$ 58.590'],
+      ['06/12', 'Farmacia Moderna', '43', 'Atorvastatina 20 mg x 30', 30, '$ 9.660', '$ 128.340'],
+      ['05/12', 'Farmacia del Centro', '15', 'Clopidogrel 75 mg x 28', 12, '$ 5.208', '$ 69.192'],
+      ['05/12', 'Farmacia del Centro', '15', 'Enalapril 10 mg x 30', 36, '$ 3.528', '$ 46.872'],
+      ['04/12', 'Farmacia Nueva Esperanza', '39', 'Amlodipina 5 mg x 30', 20, '—', '$ 52.400'],
+    ].map((r, i) => ({ fecha: r[0], cliente: r[1], zona: r[2], prod: r[3], u: r[4], dcto: r[5], neto: r[6], d: (0.1 + i * 0.05).toFixed(2) + 's' }));
+    return {
+      accent, tabs, zonasChips, comparativos, barras, lineas, mesesCal, mapa, niveles, renglones, zonaSel: z,
+      vista: { zona: s.tab === 'zona', lineas: s.tab === 'lineas', inactividad: s.tab === 'inactividad', detalle: s.tab === 'detalle' },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ingreso · FECOFAR Intelligence</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Serif:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f5f7fb}
+*{box-sizing:border-box}
+@keyframes subir{from{opacity:0;transform:translateY(16px)}}
+@keyframes letra{from{opacity:0;transform:translateY(34px) rotate(-18deg) scale(.6)}}
+@keyframes ola{0%,10%,100%{transform:none}5%{transform:translateY(-10px)}}
+@keyframes chispa{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}35%{opacity:1;transform:scale(1.1) rotate(70deg)}65%{opacity:.85;transform:scale(.85) rotate(130deg)}}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes trazoLoop{0%{stroke-dashoffset:420}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes barrido{from{transform:translateX(-150%) skewX(-20deg)}to{transform:translateX(350%) skewX(-20deg)}}
+.brillo{position:relative;overflow:hidden}.brillo:hover::after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:rgba(255,255,255,.28);animation:barrido .9s ease}
+.campo:focus-within{border-color:#006da3!important;box-shadow:0 0 0 4px rgba(0,130,194,.18)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #006da3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #f5f7fb; font-family: Manrope, system-ui, sans-serif; color: #0f214e">
+  <section style="position: relative; overflow: hidden; flex: 1 1 560px; min-height: 900px; background: #0f214e; color: #ffffff; padding: 56px; display: flex; flex-direction: column; justify-content: space-between">
+    <div aria-hidden="true" style="position: absolute; inset: 0">
+      <div style="position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 99px; background: #0082c2; opacity: .35; filter: blur(90px)"></div>
+      <div style="position: absolute; left: -100px; bottom: -160px; width: 360px; height: 360px; border-radius: 99px; background: #778fdf; opacity: .22; filter: blur(90px)"></div>
+      <div style="position: absolute; left: 12%; top: 16%; transform: rotate(-24deg)"><div style="width: 78px; height: 30px; border-radius: 99px; overflow: hidden; display: flex; animation: flotar 6s ease-in-out infinite; box-shadow: 0 12px 24px -12px rgba(0,0,0,.35)"><span style="flex: 1; background: {{accent}}"></span><span style="flex: 1; background: #ffffff"></span></div></div>
+      <div style="position: absolute; right: 14%; top: 22%; transform: rotate(32deg)"><div style="width: 60px; height: 24px; border-radius: 99px; overflow: hidden; display: flex; animation: flotar 7.5s ease-in-out 1s infinite"><span style="flex: 1; background: #67afe4"></span><span style="flex: 1; background: #ffffff"></span></div></div>
+      <div style="position: absolute; right: 22%; bottom: 20%; transform: rotate(-12deg)"><div style="width: 92px; height: 34px; border-radius: 99px; overflow: hidden; display: flex; animation: flotar 8s ease-in-out .5s infinite"><span style="flex: 1; background: #ffffff"></span><span style="flex: 1; background: {{accent}}"></span></div></div>
+      <div style="position: absolute; left: 20%; bottom: 26%; transform: rotate(12deg)"><svg width="44" height="44" viewBox="0 0 44 44" style="display: block; animation: flotar 6.5s ease-in-out 2s infinite"><path d="M22 8v28M8 22h28" stroke="#ffffff" stroke-opacity=".9" stroke-width="8" stroke-linecap="round"></path></svg></div>
+      <div style="position: absolute; right: 9%; top: 52%; transform: rotate(-8deg)"><svg width="30" height="30" viewBox="0 0 44 44" style="display: block; animation: flotar 5.5s ease-in-out 1.4s infinite"><path d="M22 8v28M8 22h28" stroke="#67afe4" stroke-width="8" stroke-linecap="round"></path></svg></div>
+    </div>
+
+    <div style="position: relative; display: flex; align-items: center; gap: 12px; animation: subir .7s cubic-bezier(.22,1,.36,1) both">
+      <svg width="44" height="44" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#ffffff"></rect><path d="M19 10v18M10 19h18" stroke="{{accent}}" stroke-width="4.5" stroke-linecap="round"></path></svg>
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #9fc9ee">Gerencia comercial</span>
+    </div>
+
+    <div style="position: relative; display: flex; flex-direction: column; gap: 18px">
+      <div style="position: relative; width: fit-content">
+        <h1 aria-label="FECOFAR" style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 96px; font-weight: 600; line-height: 1; letter-spacing: .02em; display: flex">
+          <sc-for list="{{letras}}" as="l" hint-placeholder-count="7"><span aria-hidden="true" style="display: inline-block; animation: letra .9s cubic-bezier(.34,1.45,.64,1) {{l.d1}} both, ola 4.5s ease-in-out {{l.d2}} infinite">{{l.c}}</span></sc-for>
+        </h1>
+        <sc-for list="{{chispas}}" as="s" hint-placeholder-count="6"><span aria-hidden="true" style="position: absolute; left: {{s.x}}; top: {{s.y}}; width: 14px; height: 14px; background: #67afe4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: chispa 3s ease-in-out {{s.d}} infinite both"></span></sc-for>
+      </div>
+      <p style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 30px; font-weight: 500; color: #cfe3f6; animation: subir .8s cubic-bezier(.22,1,.36,1) .9s both">Intelligence</p>
+      <p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 1.55; color: #c9d4ea; animation: subir .8s cubic-bezier(.22,1,.36,1) 1.05s both">Ventas, objetivos e inactividad de cada zona, del parte diario al cierre del ejercicio.</p>
+    </div>
+
+    <div style="position: relative; display: flex; gap: 14px; flex-wrap: wrap; animation: subir .8s cubic-bezier(.22,1,.36,1) 1.2s both">
+      <div style="border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 220px; animation: flotar 6s ease-in-out 2s infinite">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9fc9ee">Ejercicio vs. anterior</span>
+        <svg viewBox="0 0 200 56" width="200" height="56" aria-hidden="true"><path d="M4 46 L36 40 L68 42 L100 28 L132 32 L164 16 L196 10" fill="none" stroke="#67afe4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="420" style="animation: trazoLoop 5s ease-in-out infinite"></path></svg>
+      </div>
+      <div style="border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; animation: flotar 7s ease-in-out 2.6s infinite">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9fc9ee">Zonas</span>
+        <span style="font-family: 'Noto Serif', Georgia, serif; font-size: 22px; font-weight: 600">15 · 16 · 17 · 36 · 39 · 43</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="flex: 1 1 480px; min-height: 900px; display: flex; align-items: center; justify-content: center; padding: 48px 32px">
+    <form style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 18px">
+      <div style="animation: subir .7s cubic-bezier(.22,1,.36,1) .3s both">
+        <h2 style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 34px; font-weight: 600">Ingresar</h2>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #56627e">Usá el correo con el que te dieron acceso.</p>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; color: #2b3b64; animation: subir .7s cubic-bezier(.22,1,.36,1) .4s both">Correo
+        <span class="campo" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-radius: 14px; border: 1px solid #d2d9e7; background: #ffffff; transition: border-color .2s, box-shadow .2s">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#006da3" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7l8 6 8-6"></path></svg>
+          <input type="email" placeholder="nombre@fecofar.com.ar" style="flex: 1 1 auto; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: #0f214e">
+        </span>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; color: #2b3b64; animation: subir .7s cubic-bezier(.22,1,.36,1) .5s both">Contraseña
+        <span class="campo" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-radius: 14px; border: 1px solid #d2d9e7; background: #ffffff; transition: border-color .2s, box-shadow .2s">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#006da3" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          <input type="password" placeholder="••••••••" style="flex: 1 1 auto; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: #0f214e">
+        </span>
+      </label>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; animation: subir .7s cubic-bezier(.22,1,.36,1) .6s both">
+        <label style="display: flex; align-items: center; gap: 8px; color: #2b3b64; min-height: 44px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0f214e">Recordarme</label>
+        <a href="#olvido" style="color: #005b8a; font-weight: 700">¿Olvidaste la contraseña?</a>
+      </div>
+      <button type="button" class="brillo" onClick="{{ingresar}}" style="height: 54px; border-radius: 14px; border: 0; background: {{botonBg}}; color: #ffffff; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: background .4s; box-shadow: 0 14px 28px -14px rgba(15,33,78,.6); animation: subir .7s cubic-bezier(.22,1,.36,1) .7s both">
+        <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">Ingresar</sc-if>
+        <sc-if value="{{cargando}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 99px; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #ffffff; animation: girar .8s linear infinite"></span>Verificando…</sc-if>
+        <sc-if value="{{listo}}" hint-placeholder-val="{{ false }}"><span style="animation: pop .5s ease both">✓</span>Listo</sc-if>
+      </button>
+      <sc-if value="{{listo}}" hint-placeholder-val="{{ false }}">
+        <a href="Main.dc.html" style="height: 48px; border-radius: 14px; border: 1px solid #b9c4da; background: #ffffff; color: #0f214e; text-decoration: none; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; animation: subir .5s cubic-bezier(.16,1,.3,1) both">Entrar al tablero →</a>
+      </sc-if>
+      <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #56627e; animation: subir .7s cubic-bezier(.22,1,.36,1) .8s both">¿No tenés acceso? Pedíselo a la gerencia comercial.</p>
+    </form>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0082c2","options":["#0082c2","#778fdf","#15805a"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { estado: 'idle' }; }
+  componentWillUnmount() { clearTimeout(this.to); }
+  renderVals() {
+    const e = this.state.estado;
+    const letras = 'FECOFAR'.split('').map((c, i) => ({ c, d1: (0.15 + i * 0.06).toFixed(2) + 's', d2: (1.8 + i * 0.07).toFixed(2) + 's' }));
+    const chispas = [
+      { x: '8%', y: '10%', d: '1.6s' },
+      { x: '40%', y: '-6%', d: '2.1s' },
+      { x: '78%', y: '4%', d: '2.6s' },
+      { x: '96%', y: '60%', d: '3.1s' },
+      { x: '58%', y: '96%', d: '3.6s' },
+      { x: '18%', y: '92%', d: '4.1s' },
+    ];
+    return {
+      accent: this.props.accent ?? '#0082c2',
+      letras, chispas,
+      idle: e === 'idle', cargando: e === 'cargando', listo: e === 'listo',
+      botonBg: e === 'listo' ? '#15805a' : '#0f214e',
+      ingresar: () => {
+        if (e !== 'idle') return;
+        this.setState({ estado: 'cargando' });
+        this.to = setTimeout(() => this.setState({ estado: 'listo' }), 1400);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

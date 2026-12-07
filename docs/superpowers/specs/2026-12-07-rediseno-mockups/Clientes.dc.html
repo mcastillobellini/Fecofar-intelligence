@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Clientes · FECOFAR Intelligence</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Serif:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f5f7fb}
+*{box-sizing:border-box}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+@keyframes entrarIzq{from{opacity:0;transform:translateX(-20px)}}
+@keyframes crecerX{from{transform:scaleX(0)}}
+@keyframes velo{from{opacity:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes destello{0%,40%{background:#e3f1fa}100%{background:#ffffff}}
+@keyframes temblor{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes barrido{from{transform:translateX(-150%) skewX(-20deg)}to{transform:translateX(350%) skewX(-20deg)}}
+.brillo{position:relative;overflow:hidden}.brillo:hover::after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:rgba(255,255,255,.28);animation:barrido .9s ease}
+.nav:hover{background:#edf1f8}.fila:hover{background:#f2f7fd!important}
+.campo{height:44px;border-radius:12px;border:1px solid #d2d9e7;background:#ffffff;padding:0 12px;font:inherit;font-size:14px;color:#0f214e;width:100%}
+.campo:focus{outline:none;border-color:#006da3;box-shadow:0 0 0 4px rgba(0,130,194,.18)}
+.etq{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#005b8a}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #006da3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="min-height: 1040px; display: flex; flex-wrap: wrap; align-items: stretch; background: #f5f7fb; font-family: Manrope, system-ui, sans-serif; color: #0f214e">
+  <dc-import name="Sidebar" active="clientes" accent="{{accent}}" hint-size="264px,1040px"></dc-import>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px 48px; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; animation: subir .7s cubic-bezier(.22,1,.36,1) both">
+      <div>
+        <p style="margin: 0; font-size: 13px; color: #56627e">Base maestra por zona · <span style="padding: 2px 8px; border-radius: 99px; background: #e3f1fa; color: #006da3; font-weight: 700; font-size: 12px">Datos de ejemplo</span></p>
+        <h1 style="margin: 4px 0 0; font-family: 'Noto Serif', Georgia, serif; font-size: 32px; font-weight: 600">Clientes</h1>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <button type="button" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #d2d9e7; background: #ffffff; font: inherit; font-size: 14px; font-weight: 700; color: #0f214e; display: flex; align-items: center; gap: 8px; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"></path></svg>Importar base
+        </button>
+        <button type="button" class="brillo" onClick="{{abrir}}" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #0f214e; color: #ffffff; font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 10px 24px -10px rgba(15,33,78,.55)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nuevo cliente
+        </button>
+      </div>
+    </header>
+
+    <div role="tablist" aria-label="Estado del cliente" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 16px; background: #eaeefb; width: fit-content; animation: subir .7s cubic-bezier(.22,1,.36,1) .08s both">
+      <sc-for list="{{segmentos}}" as="s" hint-placeholder-count="5">
+        <button type="button" role="tab" aria-selected="{{s.sel}}" onClick="{{s.pick}}" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: {{s.bg}}; color: {{s.fg}}; box-shadow: {{s.sombra}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background .3s, color .3s, box-shadow .3s">{{s.label}}<span style="font-size: 12px; opacity: .7">{{s.n}}</span></button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; animation: subir .7s cubic-bezier(.22,1,.36,1) .14s both">
+      <label style="flex: 1 1 280px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; background: #ffffff; border: 1px solid #e3e8f2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56627e" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4-4"></path></svg>
+        <input aria-label="Buscar clientes" placeholder="Buscar por número, razón social, CUIT o localidad" style="border: 0; outline: none; background: transparent; font: inherit; font-size: 14px; flex: 1 1 auto; color: #0f214e">
+      </label>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap" aria-label="Filtrar por zona">
+        <sc-for list="{{zonasChips}}" as="z" hint-placeholder-count="7">
+          <button type="button" aria-pressed="{{z.sel}}" onClick="{{z.pick}}" style="height: 40px; min-width: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid {{z.borde}}; background: {{z.bg}}; color: {{z.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .25s, color .25s">{{z.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="border-radius: 24px; background: #ffffff; border: 1px solid #e3e8f2; overflow-x: auto; box-shadow: 0 10px 30px -4px rgba(15,33,78,.08), 0 4px 12px -2px rgba(15,33,78,.04); animation: subir .7s cubic-bezier(.22,1,.36,1) .2s both">
+      <div role="table" aria-label="Clientes" style="min-width: 980px; font-size: 14px">
+        <div role="rowgroup">
+          <div role="row" style="display: grid; grid-template-columns: 88px minmax(0, 1.6fr) 72px minmax(0, 1fr) 168px 144px 180px 64px; align-items: center; background: #f5f7fb; color: #005b8a; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">
+            <div role="columnheader" style="padding: 14px 18px">N°</div>
+            <div role="columnheader" style="padding: 14px 12px">Cliente</div>
+            <div role="columnheader" style="padding: 14px 12px">Zona</div>
+            <div role="columnheader" style="padding: 14px 12px">Vendedor</div>
+            <div role="columnheader" style="padding: 14px 12px">Últimos 12 meses</div>
+            <div role="columnheader" style="padding: 14px 12px">Última compra</div>
+            <div role="columnheader" style="padding: 14px 12px">Estado</div>
+            <div role="columnheader" style="padding: 14px 18px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Acciones</span></div>
+          </div>
+        </div>
+        <div role="rowgroup">
+          <sc-for list="{{filas}}" as="f" hint-placeholder-count="8">
+            <div role="row" class="fila" style="display: grid; grid-template-columns: 88px minmax(0, 1.6fr) 72px minmax(0, 1fr) 168px 144px 180px 64px; align-items: center; border-top: 1px solid #edf1f8; background: #ffffff; animation: {{f.anim}}">
+              <div role="cell" style="padding: 14px 18px; font-weight: 700; white-space: nowrap">{{f.nro}}</div>
+              <div role="cell" style="padding: 14px 12px; min-width: 0"><div style="font-weight: 700">{{f.razon}}</div><div style="font-size: 13px; color: #56627e">{{f.loc}}</div></div>
+              <div role="cell" style="padding: 14px 12px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #0f214e; color: #ffffff">{{f.zona}}</span></div>
+              <div role="cell" style="padding: 14px 12px; color: #2b3b64">{{f.vend}}</div>
+              <div role="cell" style="padding: 14px 12px">
+                <div role="img" aria-label="{{f.actLabel}}" style="display: flex; gap: 3px">
+                  <sc-for list="{{f.meses}}" as="m" hint-placeholder-count="12"><span style="width: 10px; height: 22px; border-radius: 3px; background: {{m.c}}"></span></sc-for>
+                </div>
+              </div>
+              <div role="cell" style="padding: 14px 12px; color: #2b3b64; white-space: nowrap">{{f.ultima}}</div>
+              <div role="cell" style="padding: 14px 12px"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; background: {{f.eBg}}; color: {{f.eFg}}">{{f.estado}}</span></div>
+              <div role="cell" style="padding: 14px 18px 14px 12px"><button type="button" aria-label="Ver ficha de {{f.razon}}" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #e3e8f2; background: #ffffff; color: #56627e; cursor: pointer; font-size: 18px">›</button></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-top: 1px solid #edf1f8; font-size: 13px; color: #56627e"><span>Mostrando {{mostrando}} de 1.287 clientes</span><button type="button" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #d2d9e7; background: #ffffff; font: inherit; font-size: 13px; font-weight: 700; color: #0f214e; cursor: pointer">Ver más</button></div>
+    </div>
+  </main>
+
+  <sc-if value="{{abierto}}" hint-placeholder-val="{{ true }}">
+    <div style="position: fixed; inset: 0; z-index: 50; background: rgba(8,18,44,.55); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 24px; animation: velo .25s ease both">
+      <div role="dialog" aria-modal="true" aria-labelledby="titulo-nuevo" style="width: 100%; max-width: 640px; max-height: calc(100vh - 48px); overflow-y: auto; border-radius: 28px; background: #ffffff; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 60px -20px rgba(15,33,78,.45); animation: subir .35s cubic-bezier(.16,1,.3,1) both">
+        <sc-if value="{{formulario}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <span style="flex: 0 0 48px; width: 48px; height: 48px; border-radius: 16px; background: #e3f1fa; color: #006da3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"></circle><path d="M4 20c0-3.3 2.7-6 6-6 1.4 0 2.6.4 3.6 1.2M18 14v6M15 17h6"></path></svg></span>
+            <div style="flex: 1 1 auto"><h2 id="titulo-nuevo" style="margin: 0; font-family: 'Noto Serif', Georgia, serif; font-size: 22px; font-weight: 600">Nuevo cliente</h2><p style="margin: 4px 0 0; font-size: 13px; color: #56627e">Los obligatorios llevan *. El número se valida junto con la zona.</p></div>
+            <button type="button" onClick="{{cerrar}}" aria-label="Cerrar" style="width: 40px; height: 40px; border-radius: 12px; border: 0; background: transparent; color: #56627e; cursor: pointer; font-size: 22px">×</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <label class="etq">N° de cliente *<input class="campo" value="{{form.nro}}" onChange="{{setNro}}" placeholder="Ej: 4630 · o ALTA si es prospecto"></label>
+            <label class="etq">Zona *<select class="campo" value="{{form.zona}}" onChange="{{setZona}}"><option value="15">Zona 15</option><option value="16">Zona 16</option><option value="17">Zona 17</option><option value="36">Zona 36</option><option value="39">Zona 39</option><option value="43">Zona 43</option></select></label>
+            <label class="etq" style="grid-column: 1 / -1">Razón social *<input class="campo" value="{{form.razon}}" onChange="{{setRazon}}" placeholder="Ej: Farmacia Belgrano"></label>
+            <label class="etq">CUIT<input class="campo" placeholder="30-12345678-9"></label>
+            <label class="etq">Teléfono<input class="campo" placeholder="0341 444-5566"></label>
+            <label class="etq" style="grid-column: 1 / -1">Domicilio<input class="campo" placeholder="Calle y número"></label>
+            <label class="etq">Localidad<input class="campo" placeholder="Rosario"></label>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+              <label class="etq">C. postal<input class="campo" placeholder="2000"></label>
+              <label class="etq">Provincia<select class="campo"><option>Santa Fe</option><option>Córdoba</option><option>Entre Ríos</option><option>Mendoza</option><option>San Juan</option></select></label>
+            </div>
+            <label class="etq">Vendedor<select class="campo"><option>{{form.vendedor}}</option></select></label>
+            <div class="etq">Estado
+              <button type="button" role="switch" aria-checked="{{form.activoTxt}}" onClick="{{toggleActivo}}" style="height: 44px; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #0f214e">
+                <span style="position: relative; width: 48px; height: 28px; border-radius: 99px; background: {{form.switchBg}}; transition: background .3s"><span style="position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 99px; background: #ffffff; box-shadow: 0 2px 6px rgba(15,33,78,.25); transform: translateX({{form.knob}}); transition: transform .45s cubic-bezier(.34,1.45,.64,1)"></span></span>
+                {{form.estadoTxt}}
+              </button>
+            </div>
+          </div>
+          <sc-if value="{{error}}" hint-placeholder-val="{{ false }}">
+            <p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 14px; background: #fdeceb; color: #a8322a; font-size: 14px; font-weight: 600; animation: temblor .45s ease both">{{error}}</p>
+          </sc-if>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+            <span style="font-size: 13px; color: #56627e">Se guarda en Supabase y aparece en la base al instante.</span>
+            <div style="display: flex; gap: 10px">
+              <button type="button" onClick="{{cerrar}}" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 700; color: #56627e; cursor: pointer">Cancelar</button>
+              <button type="button" class="brillo" onClick="{{crear}}" style="height: 44px; padding: 0 20px; border-radius: 12px; border: 0; background: #0f214e; color: #ffffff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Crear cliente</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{exito}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 0; text-align: center">
+            <span style="width: 72px; height: 72px; border-radius: 99px; background: #15805a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 34px; box-shadow: 0 0 0 10px #e4f4ec; animation: pop .55s cubic-bezier(.34,1.45,.64,1) both">✓</span>
+            <h2 style="margin: 6px 0 0; font-family: 'Noto Serif', Georgia, serif; font-size: 24px; font-weight: 600; animation: subir .5s ease .15s both">Cliente creado</h2>
+            <p style="margin: 0; font-size: 14px; color: #56627e; animation: subir .5s ease .25s both">{{form.razon}} · zona {{form.zona}}</p>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0082c2","options":["#0082c2","#778fdf","#15805a"]},"modalAbierto":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { exito: false, seg: 'todos', zona: 'todas', nro: '4630', razon: 'Farmacia Belgrano', zonaForm: '15', activo: true, error: '', nuevas: [] };
+  }
+  componentWillUnmount() { clearTimeout(this.to); }
+  renderVals() {
+    const accent = this.props.accent ?? '#0082c2';
+    const vendedores = { '15': 'L. Ferreyra', '16': 'M. Acosta', '17': 'J. Ríos', '36': 'P. Molina', '39': 'S. Herrera', '43': 'C. Vega' };
+    const estados = {
+      activo: ['Activo', '#e4f4ec', '#0f6a48'], m2: ['2 meses sin compra', '#edf1f8', '#2b3b64'], m3: ['3 meses sin compra', '#fdf3dc', '#8a5a00'],
+      m6: ['Crítico · 6 meses', '#fdeceb', '#a8322a'], prospecto: ['Prospecto', '#eceffc', '#4257b2'], baja: ['Baja manual', '#eef0f3', '#4a5468'],
+    };
+    const base = [
+      ['4512', 'Farmacia del Centro', 'Rosario, Santa Fe', '15', '111111111111', '05/12', 'activo', 'compra'],
+      ['3307', 'Farmacia San Martín', 'Paraná, Entre Ríos', '16', '111111000000', '18/06', 'm6', 'inactivos'],
+      ['2981', 'Farmacia Central Norte', 'Córdoba, Córdoba', '17', '111111111100', '28/10', 'm2', 'inactivos'],
+      ['5120', 'Farmacia del Pueblo', 'Villa María, Córdoba', '36', '111111111000', '14/09', 'm3', 'inactivos'],
+      ['ALTA 7', 'Farmacia Nueva Esperanza', 'Godoy Cruz, Mendoza', '39', '000000000011', '02/12', 'prospecto', 'prospectos'],
+      ['6044', 'Farmacia Moderna', 'San Juan, San Juan', '43', '111011111111', '06/12', 'activo', 'compra'],
+      ['1876', 'Farmacia Italia', 'Santa Fe, Santa Fe', '15', '111111111111', '07/12', 'activo', 'compra'],
+      ['4093', 'Farmacia Sol', 'Rafaela, Santa Fe', '16', '101101101100', '30/11', 'baja', 'baja'],
+    ];
+    const todas = this.state.nuevas.concat(base.map((r) => ({ r, nueva: false })));
+    const filas = todas
+      .filter(({ r }) => (this.state.zona === 'todas' || r[3] === this.state.zona) && (this.state.seg === 'todos' || r[7] === this.state.seg))
+      .map(({ r, nueva }, i) => {
+        const e = estados[r[6]];
+        const compras = r[4].split('').filter((x) => x === '1').length;
+        return {
+          nro: r[0], razon: r[1], loc: r[2], zona: r[3], vend: vendedores[r[3]], ultima: r[5], estado: e[0], eBg: e[1], eFg: e[2],
+          meses: r[4].split('').map((x) => ({ c: x === '1' ? accent : '#e3e8f2' })),
+          actLabel: 'Compró en ' + compras + ' de los últimos 12 meses',
+          anim: nueva ? 'destello 2.2s ease both' : 'subir .55s cubic-bezier(.22,1,.36,1) ' + (0.25 + i * 0.05).toFixed(2) + 's both',
+        };
+      });
+    const segs = [['todos', 'Todos', '1.287'], ['compra', 'Con compra en dic.', '418'], ['inactivos', 'Inactivos 2+ meses', '58'], ['baja', 'Baja manual', '12'], ['prospectos', 'Prospectos', '23']];
+    const segmentos = segs.map(([id, label, n]) => {
+      const on = this.state.seg === id;
+      return { label, n, sel: on ? 'true' : 'false', bg: on ? '#ffffff' : 'transparent', fg: on ? '#0f214e' : '#56627e', sombra: on ? '0 6px 16px -8px rgba(15,33,78,.35)' : 'none', pick: () => this.setState({ seg: id }) };
+    });
+    const zonasChips = ['todas', '15', '16', '17', '36', '39', '43'].map((z) => {
+      const on = this.state.zona === z;
+      return { label: z === 'todas' ? 'Todas' : z, sel: on ? 'true' : 'false', bg: on ? '#0f214e' : '#ffffff', fg: on ? '#ffffff' : '#2b3b64', borde: on ? '#0f214e' : '#d2d9e7', pick: () => this.setState({ zona: z }) };
+    });
+    const s = this.state;
+    return {
+      accent, segmentos, zonasChips, filas, mostrando: filas.length,
+      abierto: s.abierto ?? this.props.modalAbierto ?? true, formulario: !s.exito, exito: s.exito, error: s.error,
+      form: { nro: s.nro, razon: s.razon, zona: s.zonaForm, vendedor: vendedores[s.zonaForm], activoTxt: s.activo ? 'true' : 'false', estadoTxt: s.activo ? 'Activo' : 'Inactivo', switchBg: s.activo ? '#15805a' : '#c3cbdb', knob: s.activo ? '20px' : '0px' },
+      setNro: (e) => this.setState({ nro: e.target.value, error: '' }),
+      setRazon: (e) => this.setState({ razon: e.target.value, error: '' }),
+      setZona: (e) => this.setState({ zonaForm: e.target.value, error: '' }),
+      toggleActivo: () => this.setState({ activo: !s.activo }),
+      abrir: () => this.setState({ abierto: true, exito: false, error: '' }),
+      cerrar: () => this.setState({ abierto: false }),
+      crear: () => {
+        const nro = s.nro.trim(); const razon = s.razon.trim();
+        if (!nro || !razon) { this.setState({ error: 'Falta completar el número y la razón social.' }); return; }
+        const repetido = base.some((r) => r[0] === nro && r[3] === s.zonaForm) || s.nuevas.some(({ r }) => r[0] === nro && r[3] === s.zonaForm);
+        if (repetido) { this.setState({ error: 'Ya existe el cliente ' + nro + ' en la zona ' + s.zonaForm + '.' }); return; }
+        const fila = { r: [nro, razon, 'Alta manual', s.zonaForm, '000000000000', '—', s.activo ? 'activo' : 'baja', s.activo ? 'compra' : 'baja'], nueva: true };
+        this.setState({ exito: true, error: '', zona: 'todas', seg: 'todos' });
+        clearTimeout(this.to);
+        this.to = setTimeout(() => this.setState({ abierto: false, nuevas: [fila].concat(s.nuevas.map((n) => ({ r: n.r, nueva: false }))) }), 1300);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
