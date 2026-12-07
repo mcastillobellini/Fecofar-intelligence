@@ -59,7 +59,6 @@ Cambios nuevos a la base: agregar un archivo numerado en `supabase/migrations/` 
 - **La app muestra datos de demo** → falta `.env.local` o tiene mal las claves. Después de editarlo, cortar (`Ctrl+C`) y volver a correr `npm run dev`.
 - **`npm` no se reconoce** → instalar Node.js y reabrir la terminal.
 - **Puerto 3000 ocupado** → `npm run dev -- -p 3001`
-- **`npm run build` falla por tipos en `lib/analytics.ts`** → error conocido y pendiente; `npm run dev` funciona igual.
 
 ## Estructura
 ```

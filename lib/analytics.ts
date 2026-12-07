@@ -107,7 +107,7 @@ export function buildInactiveClients(rows: CommercialRow[], clientBase: ClientBa
     activityMap.get(period)!.add(row.nroCliente);
   });
 
-  return clientBase.map((client) => {
+  return clientBase.map((client): ClientInactivityRow => {
     const effectiveActive = client.activo && client.manualState !== 'inactivo';
     const monthlyStatus: Record<string, 'activo' | 'inactivo'> = {};
     let inactiveMonths = 0;
