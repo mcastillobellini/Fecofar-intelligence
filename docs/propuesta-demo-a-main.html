@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEMO a main: qué trae y qué hace falta · FECOFAR Intelligence</title>
+<style>
+  :root {
+    --marino: #0f214e; --marino-medio: #2b3b64; --azul: #0082c2; --azul-texto: #006da3; --azul-suave: #e3f1fa;
+    --celeste: #67afe4; --sobremarino: #c9d4ea; --fondo: #f5f7fb; --linea: #e3e8f2; --tenue: #56627e;
+    --exito: #0f6a48; --exito-suave: #e4f4ec; --critico: #a8322a; --critico-suave: #fdeceb;
+    --alto: #8a5a00; --alto-suave: #fdf3dc; --neutro: #edf1f8;
+    --sombra: 0 10px 30px -4px rgba(15,33,78,.08), 0 4px 12px -2px rgba(15,33,78,.04);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fondo); color: var(--marino); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1, h2, h3 { font-family: Georgia, "Noto Serif", "Times New Roman", serif; font-weight: 700; line-height: 1.2; margin: 0; }
+  a { color: var(--azul-texto); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--neutro); padding: .1em .35em; border-radius: 5px; }
+  .envoltura { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header.portada { background: radial-gradient(120% 140% at 85% 0%, #0a6fb0 0%, var(--marino) 55%); color: #fff; padding: 40px 0 46px; }
+  .marca { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--sobremarino); font-weight: 700; }
+  .cruz { width: 38px; height: 38px; border-radius: 10px; background: #fff; display: grid; place-items: center; flex: none; }
+  .cruz::before { content: ""; width: 20px; height: 20px; background:
+      linear-gradient(var(--azul), var(--azul)) center/6px 100% no-repeat,
+      linear-gradient(var(--azul), var(--azul)) center/100% 6px no-repeat; }
+  header.portada h1 { font-size: clamp(28px, 5vw, 42px); margin-top: 22px; }
+  header.portada p { color: var(--sobremarino); max-width: 680px; margin: 12px 0 0; font-size: 17px; }
+  .estado { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pastilla { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #fff; }
+  main { padding: 28px 0 60px; }
+  section { background: #fff; border: 1px solid var(--linea); border-radius: 24px; box-shadow: var(--sombra); padding: 26px; margin-top: 22px; }
+  section > h2 { font-size: 24px; }
+  section > .bajada { color: var(--tenue); margin: 6px 0 0; }
+  h3 { font-size: 18px; margin-top: 22px; }
+  p { margin: 10px 0 0; }
+  ul, ol { margin: 10px 0 0; padding-left: 22px; }
+  li { margin-top: 6px; }
+  .resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .tile { background: var(--fondo); border: 1px solid var(--linea); border-radius: 18px; padding: 16px 18px; }
+  .tile b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--azul-texto); }
+  .tile span { display: block; margin-top: 6px; }
+  .chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 700; white-space: nowrap; vertical-align: 1px; }
+  .listo { background: var(--exito-suave); color: var(--exito); }
+  .decidir { background: var(--alto-suave); color: var(--alto); }
+  .pendiente { background: var(--neutro); color: var(--marino-medio); }
+  .parte { background: var(--azul-suave); color: #00466b; }
+  .falta { background: var(--critico-suave); color: var(--critico); }
+  .pasos { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: paso; }
+  .pasos > li { position: relative; padding: 14px 16px 14px 58px; border: 1px solid var(--linea); border-radius: 16px; margin-top: 10px; background: #fff; }
+  .pasos > li::before { counter-increment: paso; content: counter(paso); position: absolute; left: 14px; top: 13px; width: 30px; height: 30px; border-radius: 50%; background: var(--marino); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .pasos > li.opcional::before { background: var(--sobremarino); color: var(--marino); }
+  .pasos > li > b:first-child { display: block; }
+  .nota { background: var(--alto-suave); color: #5f3e00; border-radius: 16px; padding: 14px 16px; margin-top: 16px; }
+  .info { background: var(--azul-suave); color: #00466b; border-radius: 16px; padding: 14px 16px; margin-top: 16px; }
+  .tabla { width: 100%; overflow-x: auto; margin-top: 14px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+  th { text-align: left; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--azul-texto); padding: 10px 12px; border-bottom: 1px solid var(--linea); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .decision { border: 1px solid var(--linea); border-radius: 18px; padding: 16px 18px; margin-top: 14px; }
+  .decision h3 { margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .decision .hoy { color: var(--tenue); }
+  pre { background: var(--marino); color: #e8eefc; border-radius: 14px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 12px 0 0; }
+  footer { color: var(--tenue); font-size: 14px; text-align: center; padding: 10px 0 40px; }
+  @media (max-width: 560px) {
+    section { padding: 20px 16px; border-radius: 20px; }
+    .pasos > li { padding-left: 52px; }
+    .resumen { grid-template-columns: 1fr; }
+    /* En el celular las tablas se leen renglón por renglón, sin scroll de costado. */
+    table.apilada, table.cifras { min-width: 0; }
+    table.apilada thead, table.cifras thead { display: none; }
+    table.apilada, table.apilada tbody, table.apilada tr, table.apilada td,
+    table.cifras, table.cifras tbody, table.cifras tr { display: block; width: 100%; }
+    table.apilada tr, table.cifras tr { padding: 12px 0; border-bottom: 1px solid var(--linea); }
+    table.apilada tr:last-child, table.cifras tr:last-child { border-bottom: 0; }
+    table.apilada td, table.cifras td { border: 0; padding: 0; }
+    table.apilada td:first-child, table.cifras td:first-child { display: block; font-weight: 700; color: var(--marino); margin-bottom: 4px; }
+    table.cifras td.num { display: inline-block; text-align: left; margin-right: 14px; font-weight: 700; }
+    table.cifras td.num::before { content: attr(data-k) " "; font-weight: 400; color: var(--tenue); font-size: 13px; }
+    table.cifras td:last-child { display: block; color: var(--tenue); margin-top: 2px; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.portada { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="envoltura">
+    <div class="marca"><span class="cruz" aria-hidden="true"></span>FECOFAR Intelligence · propuesta</div>
+    <h1>DEMO a main: qué trae y qué hace falta para pasarlo</h1>
+    <p>DEMO es una propuesta armada sobre tu app y tus reglas: la misma herramienta, rediseñada, con los arreglos de la auditoría y pantallas nuevas de control comercial. Este documento junta lo que trae, lo que tenés que decidir vos y los pasos para integrarla a main cuando quieras.</p>
+    <div class="estado">
+      <span class="pastilla">main no se tocó</span>
+      <span class="pastilla">DEMO = main + 31 commits</span>
+      <span class="pastilla">119 pruebas automáticas en verde</span>
+      <span class="pastilla">Probado en modo demo, falta con la base real</span>
+    </div>
+  </div>
+</header>
+
+<main class="envoltura">
+
+  <section>
+    <h2>En pocas palabras</h2>
+    <div class="resumen">
+      <div class="tile"><b>Rediseño</b><span>Barra lateral y una pantalla por tarea (Inicio, Cargas, Objetivos, Clientes, Reportes…), con los colores de fecofar.com.ar.</span></div>
+      <div class="tile"><b>Arreglos</b><span>Los problemas de la auditoría que tocaban las pantallas: versión de Next.js, fechas corridas un día, build, alta de clientes y clave de los prospectos "ALTA".</span></div>
+      <div class="tile"><b>Pantallas nuevas</b><span>Control comercial con 9 controles, Balance comercial, Cuánto falta e Informe del mes para imprimir o bajar a Excel.</span></div>
+      <div class="tile"><b>Base de datos</b><span>No hace falta ninguna tabla ni migración nueva: todo sale de lo que ya cargás.</span></div>
+    </div>
+    <div class="info">Todas las cifras de este documento salen de los <b>datos de ejemplo</b> que trae el modo demo. No son números reales de FECOFAR.</div>
+  </section>
+
+  <section id="pasos">
+    <h2>Qué hace falta para pasar DEMO a main</h2>
+    <p class="bajada">Los tres primeros pasos son imprescindibles. Los otros mejoran el resultado pero no frenan el merge.</p>
+    <ol class="pasos">
+      <li><b>Probar DEMO con tu base real</b>
+        Nadie la probó todavía con Supabase, porque no tengo acceso a la base. Hacelo en una carpeta aparte (abajo está cómo): entrar con tu usuario, cargar un parte diario, mirar Objetivos y abrir las listas de precios. Si algo falla, avisame y lo corrijo en DEMO.</li>
+      <li><b>Confirmar las tres reglas que cambian números</b>
+        Bajas manuales e inactivos de la base fuera de las alertas, y la clave con zona para los prospectos "ALTA n". Están explicadas <a href="#reglas">más abajo</a>, con cada número que cambia.</li>
+      <li><b>Instalar las dependencias donde corra la app</b>
+        DEMO usa Next.js 15.5.29 (main tenía 15.1.12) y la versión de SheetJS que se baja de su sitio. Después del merge hay que correr <code>npm install</code>. Si main se publica sola (por ejemplo, en Vercel), el merge la publica: conviene hacerlo después del paso 1.</li>
+      <li class="opcional"><b>Decidir las reglas provisorias</b>
+        Calendario de bimestres, cómo se actualiza la deuda, prospectos sin compras y partes cubiertos por el histórico. Mientras no las confirmes, la app las muestra con un aviso amarillo. Detalle en <a href="#decidir">Lo que tenés que decidir</a>.</li>
+      <li class="opcional"><b>Igualar el esquema del repo con la base real</b>
+        DEMO no lo necesita. Pero hoy una base nueva no se arma con las migraciones del repo (hallazgo 4 de la auditoría). Con acceso a la base, se exporta el esquema real y se escribe la migración <code>005</code>.</li>
+      <li class="opcional"><b>Abrir el pull request DEMO → main y hacer el merge</b>
+        En GitHub: <i>Pull requests → New pull request</i>, base <code>main</code>, compare <code>DEMO</code>, <i>Create</i> y después <i>Merge</i>. Como DEMO arranca de main tal como está hoy, no hay conflictos mientras main no cambie.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Qué trae DEMO</h2>
+
+    <h3>Pantallas nuevas</h3>
+    <div class="tabla"><table class="apilada">
+      <thead><tr><th>Pantalla</th><th>Qué responde</th></tr></thead>
+      <tbody>
+        <tr><td><b>Control › Tablero de zonas</b></td><td>Todas las zonas en una tabla: venta del mes, cumplimiento y proyección al cierre, crecimiento en pesos y en unidades, cobertura, cartera, top 10, inactivos y deuda del Balance. Con una lectura rápida arriba.</td></tr>
+        <tr><td><b>Control › Cartera</b></td><td>Cuántos clientes nuevos, cuántos volvieron y cuántos dejaron de comprar cada mes, y la cobertura de la base por zona.</td></tr>
+        <tr><td><b>Control › Crecimiento real</b></td><td>Si se vende más o solo subieron los precios: separa la variación en clientes, unidades por cliente y precio por unidad.</td></tr>
+        <tr><td><b>Control › Concentración</b></td><td>Cuánto depende la venta de pocos clientes (curva y clases A, B y C).</td></tr>
+        <tr><td><b>Control › Líneas y huecos</b></td><td>Qué líneas flojean en cada zona y qué clientes compran unas líneas de seguimiento pero no otras.</td></tr>
+        <tr><td><b>Control › Productos</b></td><td>Los que más venden, los que más crecen o caen en unidades, y los que un cliente dejó de comprar.</td></tr>
+        <tr><td><b>Control › Localidades</b></td><td>Venta y cobertura por localidad, con la base de clientes.</td></tr>
+        <tr><td><b>Control › Pedidos</b></td><td>Pedidos, ticket promedio, renglones y unidades por pedido, y el descuento del 7 %.</td></tr>
+        <tr><td><b>Control › Control de datos</b></td><td>Antes de mirar los números: partes que faltan, productos sin precio, clientes fuera de la base.</td></tr>
+        <tr><td><b>Objetivos › Balance comercial</b></td><td>Tu regla: lo que no se cumple queda como deuda, se acumula y se actualiza con la lista. Por zona, mes a mes y por bimestre.</td></tr>
+        <tr><td><b>Objetivos › Cuánto falta</b></td><td>Cuánto falta para el objetivo del mes, cuánto hay que vender por día hábil y a qué cierre de junio se va.</td></tr>
+        <tr><td><b>Informe del mes</b></td><td>Una página para Dirección: imprimir, guardar en PDF o bajar a Excel (7 hojas).</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Arreglos de la auditoría</h3>
+    <div class="tabla"><table class="apilada">
+      <thead><tr><th>Hallazgo</th><th>Estado en DEMO</th></tr></thead>
+      <tbody>
+        <tr><td>1. Next.js con vulnerabilidad crítica</td><td><span class="chip listo">Listo</span> Next.js 15.5.29 y SheetJS 0.20.3. <code>npm audit</code> sin críticos; quedan 2 avisos de una copia de PostCSS que Next trae adentro, que se arreglan recién con Next.js 16.</td></tr>
+        <tr><td>3. Fechas corridas un día</td><td><span class="chip listo">Listo</span> Las fechas solo-día se leen como fecha local y "hoy" sale de la hora de Argentina.</td></tr>
+        <tr><td>5. El build fallaba</td><td><span class="chip listo">Listo</span> <code>npm run build</code> pasa.</td></tr>
+        <tr><td>6. No se podían crear clientes</td><td><span class="chip listo">Listo</span> Formulario de alta que guarda en <code>base_clientes</code>.</td></tr>
+        <tr><td>7. Clave de cliente incompleta</td><td><span class="chip listo">Listo</span> Zona + número solo para los prospectos "ALTA n"; los clientes reales se siguen cruzando por número.</td></tr>
+        <tr><td>8. Parte diario: pantalla antes que base</td><td><span class="chip listo">Listo</span> Primero guarda y después muestra; si falla, deshace la carga.</td></tr>
+        <tr><td>10, 11, 13, 15, 16</td><td><span class="chip listo">Listo</span> Pantallas partidas en componentes, objetivos con guardado diferido, detalle paginado, una sola marca e histórico repetido detectado también por contenido.</td></tr>
+        <tr><td>14. Sin pruebas, sin ESLint, <code>window.confirm</code></td><td><span class="chip parte">En parte</span> 119 pruebas automáticas y un cuadro propio para confirmar los borrados. ESLint sigue sin configurar.</td></tr>
+        <tr><td>2. Base por usuario o compartida</td><td><span class="chip decidir">A decidir</span> DEMO se comporta igual que main. Hay que definirlo antes de sumar otra persona.</td></tr>
+        <tr><td>4. Esquema del repo distinto de la base</td><td><span class="chip pendiente">Pendiente</span> Necesita acceso a la base real (paso 5).</td></tr>
+        <tr><td>9. Todo se baja al navegador</td><td><span class="chip pendiente">Pendiente</span> Igual que en main. Además DEMO baja todas las listas de precios al entrar; con muchos meses cargados puede tardar.</td></tr>
+        <tr><td>12. Sin protección de rutas</td><td><span class="chip pendiente">Pendiente</span> Hay una guardia en el navegador que manda al login, pero no hay protección del lado del servidor. <code>@supabase/auth-helpers-nextjs</code> sigue instalado sin usar.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="reglas">
+    <h2>Tres reglas que cambian números</h2>
+    <p class="bajada">Comparé main y DEMO con los mismos datos de ejemplo, pantalla por pantalla. Todo lo demás da igual. Las diferencias salen de estas tres reglas, no de errores de cálculo. El detalle cliente por cliente está en <code>docs/superpowers/plans/verificacion-2026-12-07.md</code>.</p>
+    <ol>
+      <li><b>Bajas manuales fuera de inactividad.</b> Un cliente dado de baja a mano ("Cerró el local") ya no aparece como crítico: queda solo en Clientes › Baja manual.</li>
+      <li><b>Clientes con <code>activo = NO</code> en la base, fuera de inactividad.</b> Es el mismo criterio que ya usaba el resumen de inactivos por mes. Aparecen con la etiqueta "Inactivo (base)".</li>
+      <li><b>Clave con zona para los prospectos "ALTA n".</b> Antes, una compra de "ALTA 2" en la zona 15 contaba como actividad para "ALTA 2" en todas las zonas.</li>
+    </ol>
+    <div class="tabla"><table class="cifras">
+      <thead><tr><th>Número</th><th class="num">main</th><th class="num">DEMO</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Clientes con ventas</td><td class="num" data-k="main">86</td><td class="num" data-k="DEMO">92</td><td>Los "ALTA" de cada zona se cuentan por separado</td></tr>
+        <tr><td>Inactivos en el mes actual</td><td class="num" data-k="main">57</td><td class="num" data-k="DEMO">51</td><td>− 6 bajas − 6 inactivos de la base + 6 prospectos</td></tr>
+        <tr><td>Críticos (6+ meses)</td><td class="num" data-k="main">18</td><td class="num" data-k="DEMO">10</td><td>− 6 − 6 + 4 prospectos que nunca compraron</td></tr>
+        <tr><td>Caídas semestrales de 30 % o más</td><td class="num" data-k="main">11</td><td class="num" data-k="DEMO">8</td><td>− 3 clientes inactivos en la base</td></tr>
+        <tr><td>Activos de noviembre (sobre 84)</td><td class="num" data-k="main">60</td><td class="num" data-k="DEMO">56</td><td>− 4 prospectos "ALTA 2"</td></tr>
+        <tr><td>Activos de diciembre (sobre 84)</td><td class="num" data-k="main">39</td><td class="num" data-k="DEMO">33</td><td>− 4 "ALTA 2" − 2 "ALTA 1"</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="decidir">
+    <h2>Lo que tenés que decidir</h2>
+    <p class="bajada">Son reglas de negocio: no las inventé como definitivas. Donde tu nota no decía algo, puse la opción más prudente y la marqué en la app con un aviso amarillo.</p>
+
+    <div class="decision">
+      <h3>Balance comercial <span class="chip decidir">4 puntos</span></h3>
+      <p class="hoy">Tu regla está tal cual: lo que no se cumple queda como deuda, se acumula y se actualiza cuando sube la lista; lo que se supera es saldo a favor, no se actualiza y solo cuenta para el bimestre. Lo provisorio:</p>
+      <ul>
+        <li><b>Calendario.</b> DEMO arma los bimestres de julio–agosto a mayo–junio. Tu nota dice "B1 (Ago-Sep)". ¿Cuál va?</li>
+        <li><b>Actualización.</b> La deuda sube con el aumento promedio de la lista contra la anterior (promedio simple de los productos que están en las dos), solo cuando sube. ¿Es ese el índice?</li>
+        <li><b>Arrastre.</b> La deuda arranca en cero en cada ejercicio y el saldo a favor no la descuenta. ¿Se arrastra de un ejercicio al otro? ¿El saldo a favor compensa deuda?</li>
+        <li><b>Vendido.</b> Por fecha de carga, igual que en Objetivos.</li>
+      </ul>
+    </div>
+
+    <div class="decision">
+      <h3>Prospectos que nunca compraron <span class="chip decidir">Sí o no</span></h3>
+      <p class="hoy">Hoy cuentan como críticos de 18 meses, que es la regla de siempre para un cliente de la base sin compras (antes quedaba tapada por el cruce solo por número). Con los datos de ejemplo encabezan Alertas y el Informe del mes. ¿Querés que un prospecto sin ninguna compra no genere alerta? Es un cambio chico.</p>
+    </div>
+
+    <div class="decision">
+      <h3>Partes diarios y feriados <span class="chip decidir">2 reglas</span></h3>
+      <ul>
+        <li><b>Histórico.</b> Si una zona tiene su mes en el consumo histórico, Control de datos no le pide partes diarios de ese mes. ¿Está bien?</li>
+        <li><b>Feriados.</b> La app cuenta los días hábiles de lunes a viernes y todavía no conoce los feriados. En Control de datos un feriado aparece como parte faltante, y en Cuánto falta cuenta como día hábil. Si querés, se suma un calendario de feriados.</li>
+      </ul>
+    </div>
+
+    <div class="decision">
+      <h3>Base compartida o por usuario <span class="chip pendiente">Antes de sumar gente</span></h3>
+      <p class="hoy">Hoy cada usuario ve solo lo que cargó él, pero un archivo no se puede cargar dos veces en toda la base. Una segunda persona vería todo vacío y no podría subir el mismo parte. No frena el merge: DEMO se comporta igual que main.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dos números que pueden confundir</h2>
+    <p class="bajada">Los dos están bien: miden cosas distintas. Conviene que lo sepas antes de mostrarlos.</p>
+    <h3>Crecimiento: −4,8 % en Control, −9,5 % en Reportes</h3>
+    <p>Los controles nuevos y el Inicio comparan solo los <b>meses cerrados</b> (julio a noviembre) contra los mismos del año anterior: −4,8 %. Reportes mantiene tu cálculo, que incluye el mes en curso (julio a diciembre, con diciembre a medias): −9,5 %. Diciembre recién empieza y se mide contra un diciembre completo, por eso tira el número para abajo. Si preferís que Reportes también use meses cerrados, es un cambio chico; no lo hice porque es tu regla. El encabezado de Reportes ahora dice "julio a diciembre, diciembre en curso".</p>
+    <h3>Deuda de la zona 15: $ 887 mil en el Informe, $ 905 mil en el Balance</h3>
+    <p>El Informe de noviembre muestra la deuda <b>al cierre de noviembre</b>. El Balance y el Tablero muestran la deuda <b>de hoy</b>, que ya suma la actualización por la lista de diciembre.</p>
+  </section>
+
+  <section>
+    <h2>Lo que no pude probar</h2>
+    <ul>
+      <li><b>La base real.</b> Todo lo verifiqué en modo demo. El login con Supabase, la lectura de tu base y las listas de precios guardadas en Supabase no se probaron con DEMO.</li>
+      <li><b>El celular.</b> La app está pensada para escritorio. Revisé las tablas en 1366 y 1440 px. En 1280 px algunas tablas anchas piden scroll horizontal (se puede plegar la barra lateral). En el celular, la barra lateral tapa la pantalla.</li>
+      <li><b>Productos abandonados.</b> Los datos de ejemplo no tienen ningún caso, así que esa tabla se probó solo con pruebas automáticas.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Lo que queda para después</h2>
+    <p class="bajada">Ideas que salieron al pensar los controles y que necesitan datos que hoy la app no tiene:</p>
+    <ul>
+      <li><b>Vademécum:</b> cruzar las ventas con los datos de cada producto que hoy la app no tiene.</li>
+      <li><b>Potencial por zona:</b> cuánto podría comprar cada zona, para medir la participación además del crecimiento.</li>
+      <li><b>Campañas:</b> la migración 002 ya tiene la tabla <code>campanas</code>; falta saber cómo las armás para medirlas.</li>
+      <li><b>Objetivos por vendedor:</b> hoy los objetivos son por zona.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cómo mirar DEMO sin tocar nada</h2>
+    <p>Lo más seguro es bajarla en una carpeta aparte. Sin el archivo <code>.env.local</code>, la app arranca en modo demo y no se conecta a ninguna base:</p>
+<pre>git clone -b DEMO https://github.com/mcastillobellini/Fecofar-intelligence.git fecofar-demo
+cd fecofar-demo
+npm install
+npm run dev</pre>
+    <p>Abrí <code>http://localhost:3000</code>, entrá con cualquier correo y en Inicio tocá <b>Cargar datos de ejemplo</b>. Para probarla con tu base real (paso 1), copiá tu <code>.env.local</code> a esa carpeta: ahí sí lee y escribe en la base de verdad.</p>
+    <div class="nota">Si en tu compu ya tenés el repo con <code>main</code>, también podés hacer <code>git fetch</code> y <code>git checkout DEMO</code>, pero ahí tu <code>.env.local</code> conecta DEMO a la base real desde el primer momento.</div>
+  </section>
+
+</main>
+<footer class="envoltura">Preparado el 7 de diciembre de 2026 sobre la rama DEMO · Cifras de los datos de ejemplo del modo demo</footer>
+</body>
+</html>
