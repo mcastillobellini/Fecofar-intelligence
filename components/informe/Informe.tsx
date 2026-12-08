@@ -25,7 +25,7 @@ const NIVELES: Record<NivelAlerta, { etiqueta: string; tono: Tono; orden: number
 };
 
 const opcional = (v: number | null, decimales = 1) => (v === null ? '-' : Number(v.toFixed(decimales)));
-const variacionTexto = (v: number | null) => (v === null ? 'sin año anterior para comparar' : `${v >= 0 ? 'subió' : 'bajó'} un ${formatoPorcentaje(Math.abs(v), 1)}`);
+const variacionTexto = (v: number) => `${v >= 0 ? 'subió' : 'bajó'} un ${formatoPorcentaje(Math.abs(v), 1)}`;
 
 function IconoImprimir() {
   return (
@@ -67,7 +67,9 @@ export function Informe() {
   const c = informe.cartera;
 
   const lecturas = [
-    `La venta de ${mes.toLowerCase()} fue de ${formatoMillones(informe.venta.actual)}: ${variacionTexto(informe.venta.variacion)} contra ${mesAnterior.toLowerCase()}. En unidades, que no tienen inflación, ${variacionTexto(informe.unidades.variacion)}.`,
+    informe.venta.variacion === null
+      ? `La venta de ${mes.toLowerCase()} fue de ${formatoMillones(informe.venta.actual)}. No hay datos de ${mesAnterior.toLowerCase()} para comparar.`
+      : `La venta de ${mes.toLowerCase()} fue de ${formatoMillones(informe.venta.actual)}: ${variacionTexto(informe.venta.variacion)} contra ${mesAnterior.toLowerCase()}.${informe.unidades.variacion === null ? '' : ` En unidades, que no tienen inflación, ${variacionTexto(informe.unidades.variacion)}.`}`,
     informe.cumplimientoTotal !== null
       ? `Las zonas con objetivo cumplieron el ${formatoPorcentaje(informe.cumplimientoTotal, 0)}: ${formatoMillones(informe.vendidoConObjetivo)} de ${formatoMillones(informe.objetivoTotal)}.`
       : 'No hay objetivos cargados para este mes.',
@@ -231,8 +233,8 @@ export function Informe() {
           </Tarjeta>
 
           <FilaKpis columnas={4}>
-            <Kpi titulo="Venta neta" valor={informe.venta.actual} formato={formatoMillones} nota={`contra ${formatoMillones(informe.venta.anterior)} en ${mesAnterior.toLowerCase()}`} extra={<ChipVariacion valor={informe.venta.variacion} className="self-start" />} />
-            <Kpi titulo="Unidades" valor={informe.unidades.actual} formato={formatoEntero} nota={`contra ${formatoEntero(informe.unidades.anterior)}`} extra={<ChipVariacion valor={informe.unidades.variacion} className="self-start" />} retraso={0.06} />
+            <Kpi titulo="Venta neta" valor={informe.venta.actual} formato={formatoMillones} nota={informe.venta.anterior > 0 ? `contra ${formatoMillones(informe.venta.anterior)} en ${mesAnterior.toLowerCase()}` : `sin datos de ${mesAnterior.toLowerCase()}`} extra={<ChipVariacion valor={informe.venta.variacion} className="self-start" />} />
+            <Kpi titulo="Unidades" valor={informe.unidades.actual} formato={formatoEntero} nota={informe.unidades.anterior > 0 ? `contra ${formatoEntero(informe.unidades.anterior)} en ${mesAnterior.toLowerCase()}` : `sin datos de ${mesAnterior.toLowerCase()}`} extra={<ChipVariacion valor={informe.unidades.variacion} className="self-start" />} retraso={0.06} />
             <Kpi titulo="Cumplimiento" valor={informe.cumplimientoTotal} formato={(v) => formatoPorcentaje(v, 0)} nota="zonas con objetivo, por fecha de carga" retraso={0.12} />
             <Kpi titulo="Clientes con compra" valor={informe.clientesConCompra} formato={formatoEntero} nota={c.saldo === null ? undefined : `saldo de cartera ${c.saldo > 0 ? '+' : ''}${formatoEntero(c.saldo)}`} retraso={0.18} />
           </FilaKpis>

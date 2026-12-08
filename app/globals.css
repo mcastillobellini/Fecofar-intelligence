@@ -158,5 +158,6 @@ textarea:focus-visible,
   .informe header { break-inside: avoid; }
   .informe .scroll-fino { overflow: visible !important; }
   .informe [role='table'] { min-width: 0 !important; font-size: 11px; }
+  .informe [role='columnheader'] { font-size: 9px; letter-spacing: 0; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
