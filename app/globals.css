@@ -137,3 +137,26 @@ textarea:focus-visible,
     transition: none !important;
   }
 }
+
+/* Impresión (Informe del mes): solo el documento, sin menú, botones ni animaciones. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  aside[aria-label='Menú principal'],
+  .no-imprimir { display: none !important; }
+  body, main { background: #ffffff !important; }
+  main { padding: 0 !important; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1;
+    box-shadow: none !important;
+  }
+  .a-subir, .a-crecerY, .a-crecerX, .a-entrarIzq { opacity: 1 !important; transform: none !important; }
+  .informe section,
+  .informe header { break-inside: avoid; }
+  .informe .scroll-fino { overflow: visible !important; }
+  .informe [role='table'] { min-width: 0 !important; font-size: 11px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
