@@ -101,7 +101,7 @@ export function Inicio() {
   return (
     <>
       <Encabezado
-        titulo={`${saludo}, gerencia`}
+        titulo={`${saludo}, Mauricio`}
         buscador
         acciones={
           <Boton onClick={() => abrirCarga('parte')} icono={<IconoSubir />}>
