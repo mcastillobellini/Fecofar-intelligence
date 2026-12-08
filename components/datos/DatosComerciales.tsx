@@ -17,7 +17,8 @@ import { getSupabaseBrowserClient } from '@/lib/supabase/client';
 import { parseClientBaseWorkbook, parseCommercialWorkbook, readWorkbook } from '@/lib/excel-parser';
 import { guessZonaFromFileName, parseHistoricalConsumptionWorkbook } from '@/lib/historical-import-parser';
 import { persistHistoricalImport } from '@/lib/persist-historical-import';
-import { fetchGruposTerapeuticos, fetchPreciosVigentes, parseListaPrecios, persistListaPrecios, type PrecioProducto } from '@/lib/precios';
+import { fetchGruposTerapeuticos, fetchHistorialListas, fetchPreciosVigentes, parseListaPrecios, persistListaPrecios, type PrecioProducto } from '@/lib/precios';
+import { aumentosDeLista } from '@/lib/balance';
 import { buildInactiveClients } from '@/lib/analytics';
 import {
   borrarImportacion,
@@ -105,6 +106,8 @@ type Datos = {
   objetivos: ObjetivosZona;
   precios: Map<string, number>;
   grupos: Map<string, string>;
+  /** Aumento de cada lista de precios contra la anterior (Balance Comercial). */
+  aumentos: Map<string, number>;
   inactivos: ClientInactivityRow[];
   alertas: Alerta[];
   zonasConDatos: string[];
@@ -144,6 +147,7 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
   const [objetivos, setObjetivos] = useState<ObjetivosZona>({});
   const [precios, setPrecios] = useState<Map<string, number>>(new Map());
   const [grupos, setGrupos] = useState<Map<string, string>>(new Map());
+  const [aumentos, setAumentos] = useState<Map<string, number>>(new Map());
   const [sincronizando, setSincronizando] = useState(false);
   const [errorSincronizacion, setErrorSincronizacion] = useState('');
 
@@ -152,6 +156,9 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
   const refrescarPrecios = useCallback(() => {
     fetchPreciosVigentes().then(setPrecios).catch(() => {});
     fetchGruposTerapeuticos().then(setGrupos).catch(() => {});
+    fetchHistorialListas()
+      .then((listas) => setAumentos(aumentosDeLista(listas)))
+      .catch(() => {});
   }, []);
 
   const traerDeSupabase = useCallback(
@@ -547,6 +554,7 @@ export function DatosComercialesProvider({ children }: { children: ReactNode }) 
     objetivos,
     precios,
     grupos,
+    aumentos,
     inactivos,
     alertas,
     zonasConDatos,

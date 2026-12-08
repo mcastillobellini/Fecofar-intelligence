@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useDatos } from '@/components/datos/DatosComerciales';
 import { Encabezado } from '@/components/shell/Encabezado';
 import { Chip } from '@/components/ui/Chip';
@@ -11,7 +12,10 @@ import { formatoEntero, formatoMillones, formatoPorcentaje } from '@/lib/formato
 import { cumplimientoZona, ventaPorZonaEnMes, zonasVisibles, type EstadoZona } from '@/lib/inicio';
 import type { Tono } from '@/lib/paleta';
 import { tonos } from '@/lib/paleta';
+import { Pestanas } from '@/components/ui/Pestanas';
 import { CeldaObjetivo } from './CeldaObjetivo';
+import { BalanceComercial } from './BalanceComercial';
+import { CuantoFalta } from './CuantoFalta';
 import { tonoCierre } from './modelo';
 
 const ESTADOS: Record<Exclude<EstadoZona, 'sin_objetivo'>, { texto: string; tono: Tono }> = {
@@ -34,9 +38,21 @@ function Cumplimiento({ vendido, objetivo, tono }: { vendido: number; objetivo: 
   );
 }
 
+const PESTANAS = [
+  { id: 'objetivos', etiqueta: 'Objetivos' },
+  { id: 'balance', etiqueta: 'Balance comercial' },
+  { id: 'falta', etiqueta: 'Cuánto falta' },
+] as const;
+type PestanaObjetivos = (typeof PESTANAS)[number]['id'];
+
 export function Objetivos() {
   const { hoy, rows, objetivos, guardarObjetivo } = useDatos();
   const { mostrar } = useToast();
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const pedida = params.get('tab');
+  const tab: PestanaObjetivos = PESTANAS.some((p) => p.id === pedida) ? (pedida as PestanaObjetivos) : 'objetivos';
 
   const periodos = useMemo(() => (hoy ? periodosEjercicio(hoy) : []), [hoy]);
   const zonas = useMemo(() => (hoy ? zonasVisibles(objetivos, hoy) : []), [objetivos, hoy]);
@@ -69,6 +85,19 @@ export function Objetivos() {
   return (
     <>
       <Encabezado titulo="Objetivos por zona" antetitulo={<span>{`Ejercicio ${etiquetaEjercicio(hoy)} · julio a junio`}</span>} />
+      <div className="a-subir" style={{ animationDelay: '.05s' }}>
+        <Pestanas
+          pestanas={PESTANAS.map((p) => ({ id: p.id, etiqueta: p.etiqueta }))}
+          activa={tab}
+          alCambiar={(id) => router.push(`${pathname}?tab=${id}`, { scroll: false })}
+          etiqueta="Vista de objetivos"
+          idPanel="objetivos"
+        />
+      </div>
+      {tab === 'balance' && <BalanceComercial />}
+      {tab === 'falta' && <CuantoFalta />}
+      {tab === 'objetivos' && (
+        <>
 
       <section className="a-subir grid grid-cols-1 overflow-hidden rounded-3xl border border-linea bg-white shadow-calida sm:grid-cols-3" style={{ animationDelay: '.08s' }}>
         {[
@@ -193,6 +222,8 @@ export function Objetivos() {
           </div>
         </div>
       </section>
+        </>
+      )}
     </>
   );
 }
