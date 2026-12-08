@@ -68,7 +68,7 @@ function diasDelMes(y: number, m: number): number {
   return new Date(Date.UTC(y, m, 0)).getUTCDate();
 }
 
-/** Días hábiles (lunes a viernes, sin feriados) de un período "YYYY-MM". */
+/** Días hábiles (lunes a viernes; todavía no descuenta los feriados) de un período "YYYY-MM". */
 export function diasHabiles(periodo: string): number {
   const [y, m] = periodo.split('-').map(Number);
   let total = 0;

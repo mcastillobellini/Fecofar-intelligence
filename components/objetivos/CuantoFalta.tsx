@@ -121,7 +121,7 @@ export function CuantoFalta() {
     <>
       <FilaKpis columnas={3}>
         <Kpi titulo="Falta para el objetivo" valor={faltas.total.objetivo === null ? null : faltas.total.falta} formato={formatoMillones} nota={`Zonas con objetivo en ${nombreMes(periodoHoy)}`} />
-        <Kpi titulo="Días hábiles que quedan" valor={restantes} formato={formatoEntero} nota="Sin contar hoy · lunes a viernes, sin feriados" retraso={0.08} />
+        <Kpi titulo="Días hábiles que quedan" valor={restantes} formato={formatoEntero} nota="Sin contar hoy · de lunes a viernes; los feriados todavía cuentan como hábiles" retraso={0.08} />
         <Kpi
           titulo="Hace falta por día hábil"
           valor={faltas.total.necesarioPorDia}

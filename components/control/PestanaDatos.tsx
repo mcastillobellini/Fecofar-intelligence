@@ -40,7 +40,7 @@ export function PestanaDatos({ ctx }: { ctx: ContextoControl }) {
       control: `Partes diarios de ${nombreMes(mesPartes)}`,
       estado: partes.faltantes ? `${formatoEntero(partes.faltantes)} faltan` : 'Completos',
       tono: partes.faltantes ? 'critico' : 'exito',
-      detalle: 'Un parte por zona y día hábil (lunes a viernes, sin contar feriados). Si un día no llegó, la venta de ese día no está.',
+      detalle: 'Un parte por zona y día hábil, de lunes a viernes. Si un día no llegó, la venta de ese día no está. La app todavía no conoce los feriados: un feriado aparece como parte faltante.',
     },
     {
       id: 'precios',
