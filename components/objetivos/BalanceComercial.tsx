@@ -46,7 +46,7 @@ export function BalanceComercial() {
     { id: 'act', titulo: 'Actualización por lista', ancho: 'minmax(0,1.2fr)', alinear: 'der', celda: (b) => formatoMillones(b.actualizacionTotal) },
     { id: 'deuda', titulo: 'Deuda acumulada', ancho: 'minmax(0,1.2fr)', alinear: 'der', celda: (b) => <b className="text-critico-texto">{formatoMillones(b.deudaAcumulada)}</b> },
     { id: 'favor', titulo: 'Saldo a favor', ancho: 'minmax(0,1.1fr)', alinear: 'der', celda: (b) => formatoMillones(b.saldoFavorTotal) },
-    { id: 'bim', titulo: 'Bimestres', ancho: 'minmax(250px,2fr)', alinear: 'der', celda: (b) => <span className="flex flex-wrap justify-end gap-1">{b.bimestres.map((x) => <ChipBimestre key={x.numero} b={x} />)}</span> },
+    { id: 'bim', titulo: 'Bimestres', ancho: 'minmax(340px,2.6fr)', alinear: 'der', celda: (b) => <span className="flex flex-wrap justify-end gap-1">{b.bimestres.map((x) => <ChipBimestre key={x.numero} b={x} />)}</span> },
   ];
 
   const columnasMeses: Columna<MesBalance>[] = [

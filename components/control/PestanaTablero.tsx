@@ -72,13 +72,13 @@ export function PestanaTablero({ ctx, alElegirZona }: { ctx: ContextoControl; al
     },
     { id: 'pesos', titulo: 'Crec. en $', ancho: 'minmax(0,1fr)', alinear: 'der', celda: (f) => <ChipVariacion valor={f.variacionPesos} sinDato="—" /> },
     { id: 'unid', titulo: 'Crec. en unidades', ancho: 'minmax(0,1.1fr)', alinear: 'der', celda: (f) => <ChipVariacion valor={f.variacionUnidades} sinDato="—" /> },
-    { id: 'cob', titulo: `Cobertura ${cerrado}`, ancho: 'minmax(140px,1.3fr)', alinear: 'der', celda: (f) => <BarraPorcentaje valor={f.cobertura} ancho={56} /> },
+    { id: 'cob', titulo: `Cobertura ${cerrado}`, ancho: 'minmax(112px,1.1fr)', alinear: 'der', celda: (f) => <BarraPorcentaje valor={f.cobertura} ancho={44} /> },
     { id: 'cart', titulo: `Cartera ${cerrado}`, ancho: 'minmax(0,1fr)', alinear: 'der', celda: (f) => <Saldo valor={f.saldoCartera} formato={formatoEntero} /> },
-    { id: 'top', titulo: 'Top 10', ancho: 'minmax(0,.8fr)', alinear: 'der', celda: (f) => (f.top10 === null ? '—' : formatoPorcentaje(f.top10, 0)) },
+    { id: 'top', titulo: 'Top 10', ancho: 'minmax(0,.7fr)', alinear: 'der', celda: (f) => (f.top10 === null ? '—' : formatoPorcentaje(f.top10, 0)) },
     {
       id: 'inac',
       titulo: 'Inactivos',
-      ancho: 'minmax(0,.9fr)',
+      ancho: 'minmax(0,1fr)',
       alinear: 'der',
       celda: (f) => (
         <span className="tabular-nums">
@@ -130,7 +130,7 @@ export function PestanaTablero({ ctx, alElegirZona }: { ctx: ContextoControl; al
         }
         sinRelleno
       >
-        <TablaGrilla columnas={columnas} filas={filas} clave={(f) => f.zona} etiqueta="Tablero de zonas" alClicFila={(f) => alElegirZona(f.zona)} minimo={1240} />
+        <TablaGrilla columnas={columnas} filas={filas} clave={(f) => f.zona} etiqueta="Tablero de zonas" alClicFila={(f) => alElegirZona(f.zona)} minimo={980} />
       </Tarjeta>
     </>
   );

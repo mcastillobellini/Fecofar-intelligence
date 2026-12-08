@@ -51,29 +51,30 @@ export function PestanaLineas({ ctx }: { ctx: ContextoControl }) {
   const celda = (fila: FilaZonaLinea, linea: string): CeldaLinea | undefined => fila.celdas.find((c) => c.linea === linea);
   const filasMapa = [...mapa.filas.filter((f) => f.total > 0), mapa.total];
 
-  const columnasMapa: Columna<FilaZonaLinea>[] = [
-    { id: 'zona', titulo: 'Zona', ancho: '90px', celda: (f) => <b>{f.zona ? `Zona ${f.zona}` : 'Todas'}</b> },
-    ...top.map(
-      (linea): Columna<FilaZonaLinea> => ({
-        id: linea,
-        titulo: <span title={linea} className="truncate normal-case tracking-normal">{corto(linea)}</span>,
-        ancho: 'minmax(96px,1fr)',
-        alinear: 'centro',
-        celda: (f) => {
-          const c = celda(f, linea);
-          const color = colorIndice(f.zona ? c?.indice ?? null : 100);
-          return (
-            <span
-              className="w-full rounded-lg px-1.5 py-1 text-center tabular-nums"
-              style={{ background: color.fondo, color: color.texto }}
-              title={`${linea} · ${f.zona ? `zona ${f.zona}` : 'todas'}: ${c ? formatoMillones(c.venta) : '-'}${c?.indice != null && f.zona ? ` · índice ${Math.round(c.indice)}` : ''}`}
-            >
-              {c?.participacion == null ? '—' : formatoPorcentaje(c.participacion, 1)}
-            </span>
-          );
-        },
-      }),
-    ),
+  // Una línea por renglón y una zona por columna: los nombres de las líneas son largos
+  // y así entran completos, aun en una notebook de 1280 px.
+  const columnaZona = (f: FilaZonaLinea): Columna<string> => ({
+    id: f.zona || 'todas',
+    titulo: f.zona ? `Zona ${f.zona}` : 'Todas',
+    ancho: 'minmax(78px,1fr)',
+    alinear: 'centro',
+    celda: (linea) => {
+      const c = celda(f, linea);
+      const color = colorIndice(f.zona ? c?.indice ?? null : 100);
+      return (
+        <span
+          className={`w-full rounded-lg px-1.5 py-1 text-center tabular-nums ${f.zona ? '' : 'font-bold'}`}
+          style={{ background: color.fondo, color: color.texto }}
+          title={`${linea} · ${f.zona ? `zona ${f.zona}` : 'todas'}: ${c ? formatoMillones(c.venta) : '-'}${c?.indice != null && f.zona ? ` · índice ${Math.round(c.indice)}` : ''}`}
+        >
+          {c?.participacion == null ? '—' : formatoPorcentaje(c.participacion, 1)}
+        </span>
+      );
+    },
+  });
+  const columnasMapa: Columna<string>[] = [
+    { id: 'linea', titulo: 'Línea', ancho: 'minmax(190px,2.2fr)', celda: (linea) => <b className="text-[13px] leading-snug">{linea}</b> },
+    ...filasMapa.map(columnaZona),
   ];
 
   const lineasConHueco = GRUPOS_SEGUIMIENTO.filter((l) => huecos.some((h) => h.faltan.includes(l)));
@@ -99,7 +100,7 @@ export function PestanaLineas({ ctx }: { ctx: ContextoControl }) {
     <>
       <Tarjeta
         titulo="Mezcla de líneas por zona"
-        bajada={`Qué parte de la venta de cada zona es de cada línea, ${ctx.rango}. Rojo: la zona vende esa línea muy por debajo del promedio (menos del 70 %); ámbar: algo por debajo; verde: por encima. Las 10 líneas que más venden.`}
+        bajada={`Qué parte de la venta de cada zona es de cada línea, ${ctx.rango}: cada columna es una zona. Rojo: la zona vende esa línea muy por debajo del promedio (menos del 70 %); ámbar: algo por debajo; verde: por encima. Las 10 líneas que más venden.`}
         acciones={
           <BotonCsv
             nombre="lineas-por-zona.csv"
@@ -118,7 +119,7 @@ export function PestanaLineas({ ctx }: { ctx: ContextoControl }) {
         }
         sinRelleno
       >
-        <TablaGrilla columnas={columnasMapa} filas={filasMapa} clave={(f) => f.zona || 'todas'} etiqueta="Participación de cada línea por zona" claseFila={(f) => (f.zona === '' ? 'bg-fondo' : '')} minimo={1100} />
+        <TablaGrilla columnas={columnasMapa} filas={top} clave={(linea) => linea} etiqueta="Participación de cada línea por zona" minimo={860} />
       </Tarjeta>
 
       <Tarjeta
