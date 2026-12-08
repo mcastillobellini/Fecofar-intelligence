@@ -184,6 +184,43 @@ export async function fetchGruposTerapeuticos(): Promise<Map<string, string>> {
 
   return mapa;
 }
+export type ListasPorPeriodo = Record<string, { codigo: string; precioDrogSinIva: number }[]>;
+
+/**
+ * Todas las listas subidas, por período (las dos categorías juntas). Se usa
+ * para saber cuánto subió cada lista contra la anterior (Balance Comercial).
+ */
+export async function fetchHistorialListas(): Promise<ListasPorPeriodo> {
+  const supabase = getSupabaseBrowserClient();
+  const listas: ListasPorPeriodo = {};
+  if (!supabase) {
+    Object.entries(getStoredListasPrecios()).forEach(([periodo, lista]) => {
+      listas[periodo] = lista.map(({ codigo, precioDrogSinIva }) => ({ codigo, precioDrogSinIva }));
+    });
+    return listas;
+  }
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return listas;
+
+  // Igual que las ventas: Supabase devuelve de a 1000 filas como máximo.
+  const PAGINA = 1000;
+  for (let desde = 0; ; desde += PAGINA) {
+    const { data, error } = await supabase
+      .from('lista_precios_productos')
+      .select('periodo, codigo, precio_drog_sin_iva')
+      .eq('user_id', user.id)
+      .order('periodo')
+      .order('codigo')
+      .range(desde, desde + PAGINA - 1);
+    if (error || !data) break;
+    data.forEach((row: { periodo: string; codigo: string; precio_drog_sin_iva: number }) => {
+      (listas[row.periodo] ??= []).push({ codigo: row.codigo, precioDrogSinIva: Number(row.precio_drog_sin_iva) });
+    });
+    if (data.length < PAGINA) break;
+  }
+  return listas;
+}
+
 // --- Modo demo: listas en localStorage ----------------------------------------
 
 /** Igual que el upsert por (user_id, periodo, codigo): un código repetido pisa al anterior del mismo mes. */

@@ -42,6 +42,13 @@ export function periodoAnioAnterior(periodo: string): string {
   return `${Number(anio) - 1}-${mes}`;
 }
 
+/** "2026-01" + (−1) → "2025-12": corre un período n meses. */
+export function sumarMeses(periodo: string, n: number): string {
+  const [anio, mes] = periodo.split('-').map(Number);
+  const total = anio * 12 + (mes - 1) + n;
+  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, '0')}`;
+}
+
 /** Número de mes dentro del ejercicio (julio = 1 … junio = 12). */
 export function mesDelEjercicio(hoy: string): number {
   const m = Number(hoy.split('-')[1]);
