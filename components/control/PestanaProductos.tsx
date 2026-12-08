@@ -125,7 +125,7 @@ export function PestanaProductos({ ctx }: { ctx: ContextoControl }) {
             </ChipZona>
           ))}
         </div>
-        <TablaGrilla columnas={columnas} filas={visibles} clave={(p) => p.codigo || p.referencia} etiqueta="Ranking de productos" vacio={<EstadoVacio titulo="Sin productos para comparar" compacto />} minimo={conTodas ? 1100 : 960} />
+        <TablaGrilla columnas={columnas} filas={visibles} clave={(p) => p.codigo || p.referencia} etiqueta="Ranking de productos" vacio={<EstadoVacio titulo="Sin productos para comparar" compacto />} minimo={conTodas ? 940 : 900} />
         {ordenados.length > 25 && (
           <div className="flex justify-center p-3">
             <Boton variante="fantasma" onClick={() => setTodos((v) => !v)}>

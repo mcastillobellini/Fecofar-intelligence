@@ -91,7 +91,7 @@ export function PestanaPedidos({ ctx }: { ctx: ContextoControl }) {
             }
             sinRelleno
           >
-            <TablaGrilla columnas={columnas} filas={[...zonas, total]} clave={(f) => f.zona || 'total'} etiqueta="Pedidos por zona" claseFila={(f) => (f.zona === '' ? 'bg-fondo' : '')} minimo={1040} />
+            <TablaGrilla columnas={columnas} filas={[...zonas, total]} clave={(f) => f.zona || 'total'} etiqueta="Pedidos por zona" claseFila={(f) => (f.zona === '' ? 'bg-fondo' : '')} minimo={940} />
           </Tarjeta>
         </>
       )}
