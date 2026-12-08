@@ -16,7 +16,7 @@ export const CLAVE_CONTRAIDA = 'fecofar_sidebar_contraida';
 const ANCHO_EXPANDIDA = 264;
 const ANCHO_CONTRAIDA = 84;
 
-type Destino = 'inicio' | 'cargas' | 'objetivos' | 'clientes' | 'reportes' | 'inactividad' | 'alertas';
+type Destino = 'inicio' | 'cargas' | 'objetivos' | 'balance' | 'clientes' | 'reportes' | 'control' | 'informe' | 'inactividad' | 'alertas';
 
 const iconos: Record<Destino, ReactNode> = {
   inicio: <path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" />,
@@ -26,6 +26,20 @@ const iconos: Record<Destino, ReactNode> = {
       <circle cx="12" cy="12" r="8" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="12" cy="12" r="0.8" fill="currentColor" />
+    </>
+  ),
+  balance: <path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z" />,
+  control: (
+    <>
+      <path d="M4.5 17a8 8 0 1 1 15 0" />
+      <path d="M12 13l4-4" />
+      <circle cx="12" cy="13" r="1.2" fill="currentColor" />
+    </>
+  ),
+  informe: (
+    <>
+      <path d="M7 3h7l5 5v13H7z" />
+      <path d="M14 3v5h5M10 13h6M10 17h6" />
     </>
   ),
   clientes: (
@@ -126,7 +140,9 @@ export function Sidebar() {
   const activo: Destino | null = useMemo(() => {
     if (pathname.startsWith('/dashboard')) return 'inicio';
     if (pathname.startsWith('/cargas')) return 'cargas';
-    if (pathname.startsWith('/objetivos')) return 'objetivos';
+    if (pathname.startsWith('/objetivos')) return tab === 'balance' ? 'balance' : 'objetivos';
+    if (pathname.startsWith('/control')) return 'control';
+    if (pathname.startsWith('/informe')) return 'informe';
     if (pathname.startsWith('/clientes')) return 'clientes';
     if (pathname.startsWith('/reportes')) return tab === 'inactividad' ? 'inactividad' : tab === 'alertas' ? 'alertas' : 'reportes';
     return null;
@@ -293,14 +309,17 @@ export function Sidebar() {
           </div>
         )}
         {item('objetivos', '/objetivos', 'Objetivos por zona', 0.4)}
+        {item('balance', '/objetivos?tab=balance', 'Balance comercial', 0.42)}
 
         {expandida && <TituloGrupo>Comercial</TituloGrupo>}
         {item('clientes', '/clientes', 'Clientes', 0.45, clientBase.length > 0 && <Contador tono="suave">{formatoEntero(clientBase.length)}</Contador>)}
 
         {expandida && <TituloGrupo>Análisis</TituloGrupo>}
+        {item('control', '/control?tab=zonas', 'Control comercial', 0.48)}
         {item('reportes', '/reportes?tab=zona', 'Reportes', 0.5)}
         {item('inactividad', '/reportes?tab=inactividad', 'Inactividad', 0.55, inactivos2 > 0 && <Contador tono="critico">{formatoEntero(inactivos2)}</Contador>)}
         {item('alertas', '/reportes?tab=alertas', 'Alertas', 0.6, alertas.length > 0 && <Contador tono="alto">{formatoEntero(alertas.length)}</Contador>)}
+        {item('informe', '/informe', 'Informe del mes', 0.65)}
       </nav>
 
       <div className="flex items-center justify-center gap-2.5 rounded-2xl bg-lavanda p-2">
