@@ -216,6 +216,56 @@
   "base": "BASE_CLIENTES.xlsx",
   "precios": [
     {
+      "archivo": "LISTA_ESTUCHADOS_2026-07.xlsx",
+      "categoria": "estuchados",
+      "periodo": "2026-07"
+    },
+    {
+      "archivo": "LISTA_HOSPITALARIOS_2026-07.xlsx",
+      "categoria": "hospitalarios",
+      "periodo": "2026-07"
+    },
+    {
+      "archivo": "LISTA_ESTUCHADOS_2026-08.xlsx",
+      "categoria": "estuchados",
+      "periodo": "2026-08"
+    },
+    {
+      "archivo": "LISTA_HOSPITALARIOS_2026-08.xlsx",
+      "categoria": "hospitalarios",
+      "periodo": "2026-08"
+    },
+    {
+      "archivo": "LISTA_ESTUCHADOS_2026-09.xlsx",
+      "categoria": "estuchados",
+      "periodo": "2026-09"
+    },
+    {
+      "archivo": "LISTA_HOSPITALARIOS_2026-09.xlsx",
+      "categoria": "hospitalarios",
+      "periodo": "2026-09"
+    },
+    {
+      "archivo": "LISTA_ESTUCHADOS_2026-10.xlsx",
+      "categoria": "estuchados",
+      "periodo": "2026-10"
+    },
+    {
+      "archivo": "LISTA_HOSPITALARIOS_2026-10.xlsx",
+      "categoria": "hospitalarios",
+      "periodo": "2026-10"
+    },
+    {
+      "archivo": "LISTA_ESTUCHADOS_2026-11.xlsx",
+      "categoria": "estuchados",
+      "periodo": "2026-11"
+    },
+    {
+      "archivo": "LISTA_HOSPITALARIOS_2026-11.xlsx",
+      "categoria": "hospitalarios",
+      "periodo": "2026-11"
+    },
+    {
       "archivo": "LISTA_ESTUCHADOS_2026-12.xlsx",
       "categoria": "estuchados",
       "periodo": "2026-12"

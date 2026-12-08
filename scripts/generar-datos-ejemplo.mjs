@@ -234,28 +234,40 @@ clientes.forEach((c, i) => {
 }
 manifiesto.bajasManuales = ZONAS.map((z) => ({ nroCliente: `${z.zona}012`, zona: z.zona, motivo: 'Cerró el local' }));
 
-// --- Listas de precios de diciembre 2026 -------------------------------------
-{
-  const aoa = [['LISTA DE PRECIOS ESTUCHADOS - DICIEMBRE 2026'], ['EAN', 'COD', 'DESCRIPCION', '', '', '', '', 'PVP', 'DROG. S/IVA']];
-  LINEAS.forEach(([linea, productos]) => {
-    aoa.push([linea]);
-    productos.forEach(([codigo, detalle, precio]) => {
-      aoa.push([7790000000000 + codigo, codigo, detalle, '', '', '', '', Math.round(precio * 1.6), precio]);
+// --- Listas de precios: una por mes, de julio a diciembre 2026 --------------
+// La vigente es la de diciembre (la última). Las anteriores, con el 2 % mensual
+// de precioEn, sirven para que el Balance comercial muestre la actualización
+// de la deuda por aumento de lista.
+const MESES_LISTA = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+for (let m = 7; m <= 12; m += 1) {
+  const periodo = `2026-${String(m).padStart(2, '0')}`;
+  const titulo = `${MESES_LISTA[m - 1]} 2026`;
+  {
+    const aoa = [[`LISTA DE PRECIOS ESTUCHADOS - ${titulo}`], ['EAN', 'COD', 'DESCRIPCION', '', '', '', '', 'PVP', 'DROG. S/IVA']];
+    LINEAS.forEach(([linea, productos]) => {
+      aoa.push([linea]);
+      productos.forEach(([codigo, detalle, precioDic]) => {
+        const precio = precioEn({ precioDic }, 2026, m);
+        aoa.push([7790000000000 + codigo, codigo, detalle, '', '', '', '', Math.round(precio * 1.6), precio]);
+      });
     });
-  });
-  aoa.push(['WWW.FECOFAR.COM.AR']);
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Estuchados');
-  escribir('LISTA_ESTUCHADOS_2026-12.xlsx', wb);
-  manifiesto.precios.push({ archivo: 'LISTA_ESTUCHADOS_2026-12.xlsx', categoria: 'estuchados', periodo: '2026-12' });
-}
-{
-  const aoa = [['LISTA DE PRECIOS HOSPITALARIOS - DICIEMBRE 2026'], ['EAN', 'COD', 'DESCRIPCION', '', '', 'PVP', 'DROG. S/IVA']];
-  HOSPITALARIOS.forEach(([codigo, detalle, precio]) => aoa.push([7790000000000 + codigo, codigo, detalle, '', '', Math.round(precio * 1.5), precio]));
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Hospitalarios');
-  escribir('LISTA_HOSPITALARIOS_2026-12.xlsx', wb);
-  manifiesto.precios.push({ archivo: 'LISTA_HOSPITALARIOS_2026-12.xlsx', categoria: 'hospitalarios', periodo: '2026-12' });
+    aoa.push(['WWW.FECOFAR.COM.AR']);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Estuchados');
+    escribir(`LISTA_ESTUCHADOS_${periodo}.xlsx`, wb);
+    manifiesto.precios.push({ archivo: `LISTA_ESTUCHADOS_${periodo}.xlsx`, categoria: 'estuchados', periodo });
+  }
+  {
+    const aoa = [[`LISTA DE PRECIOS HOSPITALARIOS - ${titulo}`], ['EAN', 'COD', 'DESCRIPCION', '', '', 'PVP', 'DROG. S/IVA']];
+    HOSPITALARIOS.forEach(([codigo, detalle, precioDic]) => {
+      const precio = precioEn({ precioDic }, 2026, m);
+      aoa.push([7790000000000 + codigo, codigo, detalle, '', '', Math.round(precio * 1.5), precio]);
+    });
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Hospitalarios');
+    escribir(`LISTA_HOSPITALARIOS_${periodo}.xlsx`, wb);
+    manifiesto.precios.push({ archivo: `LISTA_HOSPITALARIOS_${periodo}.xlsx`, categoria: 'hospitalarios', periodo });
+  }
 }
 
 // --- Objetivos por zona (ejercicio 2026-2027) --------------------------------
