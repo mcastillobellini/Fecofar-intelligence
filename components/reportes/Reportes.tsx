@@ -40,12 +40,16 @@ function IconoBajar() {
   );
 }
 
-/** "julio a noviembre cerrados", "julio cerrado" o "primer mes del ejercicio". */
-function mesesCerrados(hoy: string): string {
-  const cerrados = periodosEjercicio(hoy).filter((p) => p < hoy.slice(0, 7));
-  if (cerrados.length === 0) return 'primer mes del ejercicio';
-  if (cerrados.length === 1) return `${nombreMes(cerrados[0])} cerrado`;
-  return `${nombreMes(cerrados[0])} a ${nombreMes(cerrados[cerrados.length - 1])} cerrados`;
+/**
+ * Los meses que suman los reportes: del inicio del ejercicio hasta el mes en curso,
+ * que todavía no terminó ("julio a diciembre, diciembre en curso").
+ */
+function mesesDelEjercicio(hoy: string): string {
+  const mes = hoy.slice(0, 7);
+  const transcurridos = periodosEjercicio(hoy).filter((p) => p <= mes);
+  const ultimo = nombreMes(transcurridos[transcurridos.length - 1] ?? mes);
+  if (transcurridos.length <= 1) return `${ultimo}, en curso`;
+  return `${nombreMes(transcurridos[0])} a ${ultimo}, ${ultimo} en curso`;
 }
 
 const unicos = (valores: string[]) => Array.from(new Set(valores.filter(Boolean)));
@@ -161,7 +165,7 @@ export function Reportes() {
     <>
       <Encabezado
         titulo="Reportes"
-        antetitulo={<span>{`Ejercicio ${ejercicio} · ${mesesCerrados(hoy)}`}</span>}
+        antetitulo={<span>{`Ejercicio ${ejercicio} · ${mesesDelEjercicio(hoy)}`}</span>}
         acciones={
           <Boton icono={<IconoBajar />} onClick={() => exportarActual?.()} disabled={!exportarActual}>
             Exportar CSV
